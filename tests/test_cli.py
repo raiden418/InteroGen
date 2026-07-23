@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 from typer.testing import CliRunner
@@ -7,6 +8,7 @@ from interogen.cli import app
 
 ROOT = Path(__file__).parents[1]
 runner = CliRunner()
+ANSI_ESCAPE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 
 
 def test_cli_analyze_with_rules() -> None:
@@ -35,7 +37,7 @@ def test_cli_requires_explicit_network_exposure_acknowledgement() -> None:
     )
 
     assert result.exit_code != 0
-    assert "--allow-network" in result.output
+    assert "--allow-network" in ANSI_ESCAPE.sub("", result.output)
 
 
 def test_cli_validates_example() -> None:
