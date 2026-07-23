@@ -66,22 +66,21 @@ python scripts/audit_release_tree.py
 
 ## 7. GitHub controls after push
 
-- [ ] Enable private vulnerability reporting. — Deferred by the maintainer until the private
-  repository is made public; this remains a public-release blocker.
+- [x] Enable private vulnerability reporting. — Enabled immediately after the repository became
+  public on 2026-07-23.
 - [x] Confirm Actions has read-only default token permissions unless a workflow needs more. — The
   post-push API check reported `default_workflow_permissions: read` and disabled PR approvals.
-- [ ] Restore a green `CI` run. — The first push built the package successfully, but Python 3.11
-  and 3.13 failed during test collection because bare `pytest` did not include the repository root
-  containing `evaluation/` and `scripts/`.
-- [ ] Enable branch protection and require the passing Python 3.11, Python 3.13, and Build package
-  checks for `main`. — GitHub returned `403` because the current private repository requires a Pro
-  plan or public visibility for this feature.
+- [x] Restore a green `CI` run. — Commit `74a6d95` passed Python 3.11, Python 3.13, and Build
+  package after fixing the bare-pytest path and normalising ANSI-styled CLI safety output.
+- [x] Enable branch protection and require the passing Python 3.11, Python 3.13, and Build package
+  checks for `main`. — Strict up-to-date checks, administrator enforcement, linear history, and
+  conversation resolution are enabled; force pushes and deletion are disabled.
 - [x] Review Dependabot alerts and dependency-update permissions. — Dependabot vulnerability
   alerts and automated security updates are enabled; the post-push query returned zero open
   vulnerability alerts. Dependabot opened two GitHub Actions update PRs, both currently inheriting
   the same test-path failure as `main`.
-- [ ] Enable secret scanning at the public transition and decide whether to add CodeQL before the
-  first public release. Both scanners are currently disabled on the private repository.
+- [x] Enable Secret scanning, push protection, and CodeQL. — Secret controls are enabled and the
+  first CodeQL Python and Actions analyses completed successfully.
 - [x] Review issue forms and ensure users are warned not to paste sensitive narratives. — Blank
   issues are disabled, every free-text form carries a scoped data warning, and the public fallback
   for unavailable private vulnerability reporting collects only a broad category and an explicit
@@ -132,7 +131,7 @@ python scripts/audit_release_tree.py
 - [x] Replace the stale 131-file index with the intentionally selected 143-file candidate and audit
   that exact staged snapshot exported with `git checkout-index`.
 
-- Post-push decision: **Private first source commit complete; public release blocked.** Human
-  product-loop review and exact-index auditing remain valid for root commit `5620da3`. A follow-up
-  change is required to restore green CI, after which the vulnerability-reporting, branch-rule,
-  secret-scanning, and CodeQL decisions above still require maintainer disposition.
+- Public-release decision: **Repository release controls complete.** Human product-loop review and
+  exact-index auditing remain valid for root commit `5620da3`; follow-up commits `cf742e5` and
+  `74a6d95` passed local and remote validation. The repository is public with the controls above.
+  Gemma comparison and live-model failure review continue to block model promotion only.

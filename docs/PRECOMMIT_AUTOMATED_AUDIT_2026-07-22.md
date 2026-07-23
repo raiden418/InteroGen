@@ -13,6 +13,11 @@ passed, while both Python CI jobs failed during test collection because the bare
 did not include repository-root tooling modules. That CI configuration issue is a public-release
 blocker and does not alter the recorded exact-index contents.
 
+Final transition update: follow-up commits `cf742e5` and `74a6d95` corrected the import path and
+ANSI-styled CLI assertion. Commit `74a6d95` passed Python 3.11, Python 3.13, and package CI. The
+repository was then made public; private vulnerability reporting, Secret scanning with push
+protection, CodeQL default scanning, and strict `main` protection were enabled.
+
 ## Audited scope
 
 | Scope | Observed state | Result |
@@ -50,7 +55,7 @@ test result and is not a first-commit blocker.
 ## GitHub controls
 
 - GitHub CLI authentication was verified for `raiden418`.
-- The remote repository is private, unarchived, enabled, and contains root commit `5620da3`.
+- The repository is public, unarchived, enabled, and retains root commit `5620da3`.
 - The post-push Dependabot alert endpoint returned zero open vulnerability alerts.
 - Automated security fixes are enabled.
 - The first package-build job passed; Python 3.11 and 3.13 CI failed at test collection because
@@ -63,11 +68,9 @@ test result and is not a first-commit blocker.
 
 ## Remaining gates
 
-1. **CI:** correct the test import path and obtain passing Python 3.11, Python 3.13, and package jobs.
-2. **Public-release controls:** private vulnerability reporting and branch/required-check controls
-   remain unresolved as recorded above.
-3. **Additional security disposition:** secret scanning is disabled; decide whether CodeQL is a
-   mandatory first-public-release control.
+No repository-control blocker remains for the first public source release. The historical
+pre-commit evidence remains bounded to the audited snapshot; future changes must pass protected
+branch CI. Scientific validation and model-promotion gates remain separate.
 
 Any later content change requires at least patch hygiene and privacy scanning to be repeated; code,
 test, dependency, or packaging changes require the corresponding validation checks again.
