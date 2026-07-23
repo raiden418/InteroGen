@@ -1,7 +1,8 @@
 # First commit — human review checklist
 
-Stop before `git commit`. The maintainer should complete this checklist against the exact staged
-index. A checked item means the contents were inspected, not merely that a command exited zero.
+Historical first-commit record: the reviewed root commit was pushed privately as `5620da3` on
+2026-07-23. The remaining unchecked items now govern public release, not that completed commit.
+A checked item means the contents were inspected, not merely that a command exited zero.
 
 ## 1. Repository identity
 
@@ -67,15 +68,20 @@ python scripts/audit_release_tree.py
 
 - [ ] Enable private vulnerability reporting. — Deferred by the maintainer until the private
   repository is made public; this remains a public-release blocker.
-- [x] Confirm Actions has read-only default token permissions unless a workflow needs more.
-- [ ] Enable branch protection and required CI checks for the default branch. — Deferred until the
-  reviewed first commit is pushed and the actual CI check names are available; this remains a
-  public-release blocker.
+- [x] Confirm Actions has read-only default token permissions unless a workflow needs more. — The
+  post-push API check reported `default_workflow_permissions: read` and disabled PR approvals.
+- [ ] Restore a green `CI` run. — The first push built the package successfully, but Python 3.11
+  and 3.13 failed during test collection because bare `pytest` did not include the repository root
+  containing `evaluation/` and `scripts/`.
+- [ ] Enable branch protection and require the passing Python 3.11, Python 3.13, and Build package
+  checks for `main`. — GitHub returned `403` because the current private repository requires a Pro
+  plan or public visibility for this feature.
 - [x] Review Dependabot alerts and dependency-update permissions. — Dependabot vulnerability
-  alerts and automated security updates were enabled on the private repository on 2026-07-22;
-  `.github/dependabot.yml` is limited to monthly `pip` and `github-actions` updates with at most
-  five open pull requests per ecosystem. Because the remote repository is still empty, inspect
-  the first real alert set again after the reviewed initial commit is pushed.
+  alerts and automated security updates are enabled; the post-push query returned zero open
+  vulnerability alerts. Dependabot opened two GitHub Actions update PRs, both currently inheriting
+  the same test-path failure as `main`.
+- [ ] Enable secret scanning at the public transition and decide whether to add CodeQL before the
+  first public release. Both scanners are currently disabled on the private repository.
 - [x] Review issue forms and ensure users are warned not to paste sensitive narratives. — Blank
   issues are disabled, every free-text form carries a scoped data warning, and the public fallback
   for unavailable private vulnerability reporting collects only a broad category and an explicit
@@ -120,12 +126,13 @@ python scripts/audit_release_tree.py
 - [x] Re-run Ruff, the full 94-test suite, the 80% coverage gate, schema/record validation,
   deterministic regression, package builds, `pip check`, OSV dependency lookup, and candidate-tree
   privacy/secret scanning against the revised working tree.
-- [x] Confirm the private remote is `raiden418/InteroGen`, empty, and not archived or disabled;
-  review current Dependabot and automated-security-fix state.
+- [x] Confirm the private remote is `raiden418/InteroGen`, initially empty, and not archived or
+  disabled; review current Dependabot and automated-security-fix state.
 - [x] Record the evidence and limitations in `docs/PRECOMMIT_AUTOMATED_AUDIT_2026-07-22.md`.
 - [x] Replace the stale 131-file index with the intentionally selected 143-file candidate and audit
   that exact staged snapshot exported with `git checkout-index`.
 
-- Final decision: **Ready for a maintainer-authorized first private source commit.** Human
-  product-loop review and exact-index auditing are complete. This does not authorize an automatic
-  commit or push. Public release remains blocked by the GitHub controls above.
+- Post-push decision: **Private first source commit complete; public release blocked.** Human
+  product-loop review and exact-index auditing remain valid for root commit `5620da3`. A follow-up
+  change is required to restore green CI, after which the vulnerability-reporting, branch-rule,
+  secret-scanning, and CodeQL decisions above still require maintainer disposition.

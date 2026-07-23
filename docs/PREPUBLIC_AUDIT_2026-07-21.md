@@ -1,16 +1,16 @@
-# InteroGen pre-public audit — 2026-07-21, refreshed 2026-07-22
+# InteroGen pre-public audit — 2026-07-21, refreshed 2026-07-23
 
-> **Superseded release decision:** the automated evidence in this document remains historical, but
-> its readiness decision predates `PRODUCT_LOOP_REAUDIT_2026-07-22.md`. The changed working tree
-> requires a new exact-index review before commit.
+> **Post-push status:** product-loop review, exact-index review, and the first private source commit
+> are complete. Public release remains blocked by failed Python CI and unavailable public-release
+> GitHub controls.
 
 ## Decision
 
-Before the product-loop re-audit, the source tree was considered ready to continue the human
-checklist as a standalone pre-alpha research engine. The supporting code, packaging, governance,
-schemas, synthetic data, transparent baselines, optional local-model infrastructure, evaluation
-protocols, privacy scanning, and automated checks remain useful. Commit readiness is now pending a
-renewed exact-index review of the revised positioning, standards, use cases, and interface.
+The reviewed source was pushed privately as root commit `5620da3`. Its package job passed, but the
+Python 3.11 and 3.13 jobs failed during collection because the bare `pytest` invocation omitted
+repository-root `evaluation` and `scripts` modules. Public release is not ready until the corrected
+configuration passes remotely and the remaining GitHub controls are enabled or explicitly
+dispositioned.
 
 No local LLM is accepted as a reference baseline. All reported model figures are synthetic
 engineering boundary regressions, not scientific, clinical, physiological, cultural, or
@@ -26,7 +26,7 @@ model-promotion claim.
 
 | Check | Result |
 | --- | --- |
-| Unit, CLI, API, lab-server, schema, mock-LLM, evaluation, and report tests | 89 passed after product-loop revision |
+| Unit, CLI, API, lab-server, schema, mock-LLM, evaluation, and report tests | 94 passed in the reviewed local run |
 | Python statement coverage | 91.56% full run including the socket-based lab test |
 | Ruff static checks | Passed |
 | Dependency consistency | `pip check` passed |
@@ -37,8 +37,8 @@ model-promotion claim.
 | Fixture domain micro-F1 / abstention accuracy | 1.00 / 1.00 |
 | Wheel and source archive build | Passed |
 | Required wheel resources | 48 files; v0.1/v0.2 standards and required resources present |
-| Source archive | 142 entries; new loop specifications present and raw/private paths absent |
-| Pre-Git privacy/secret release-tree scan | 142 files, 0 findings |
+| Source archive | Built from the exact-index export; new loop specifications present and raw/private paths absent |
+| Exact-index privacy/secret release-tree scan | 143 files, 0 findings |
 | Qwen live boundary runs | 2 models × 17 cases × 3 repeats completed |
 | Non-asserted mapping leakage | 0 for both Qwen models |
 | Human model review | Not complete; no model promoted |
@@ -50,9 +50,10 @@ The wheel and source archive were rebuilt after the product-loop revision. The r
 contains 48 files and both behavioural-standard versions; the source archive contains the loop
 contract, revised use cases, interaction cases, and no raw or private paths.
 
-The refreshed working-tree run passed all 89 tests together with 91.56% coverage, including the
+The exact-index run passed all 94 tests together with 91.56% coverage, including the
 loopback socket end-to-end lab test, model-run retry audit tests, new interaction-contract tests,
-and hostile-input request-structure regression. This is not an exact staged-index approval.
+and hostile-input request-structure regression. The later remote failure is limited to the
+bare-pytest import path and prevented test collection before assertions ran.
 
 One non-failing dependency warning remains: FastAPI's current test client reports a future
 Starlette/HTTPX integration deprecation. It does not affect runtime behaviour or the current test
@@ -111,13 +112,13 @@ the Gemma terms, remain outside this repository, and cannot be redistributed und
 - Expanded the source archive to include reviewed governance, documentation, tests, protocols, and
   the complete synthetic pilot while excluding raw runs and private artefacts.
 
-## Remaining maintainer actions before commit
+## Remaining maintainer actions before public release
 
-1. Complete the approval record and final decision in `docs/COMMIT_CANDIDATE_REVIEW.md`.
-2. Reinspect the exact staged file list and patch after any further staged-content change.
-3. Repeat the privacy and secret scan against the exact staged index after any such change.
-4. After push, enable private vulnerability reporting, branch protection, required CI, and
-   Dependabot review.
+1. Correct the pytest import path and obtain green Python 3.11, Python 3.13, and package jobs.
+2. Reinspect and rescan any follow-up staged patch before committing it.
+3. At the visibility transition, enable private vulnerability reporting and protect `main` with
+   required passing CI checks.
+4. Enable secret scanning and decide whether CodeQL is required; record any accepted omission.
 
 ## Open scientific and governance limitations
 

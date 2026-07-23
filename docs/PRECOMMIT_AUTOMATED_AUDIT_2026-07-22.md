@@ -8,6 +8,11 @@ authorized intentional staging and an exact staged-index audit. The candidate is
 separately authorized first private source commit. This record does not authorize `git commit`,
 `git push`, or public release.
 
+Post-push update: root commit `5620da3` was pushed to private `main` on 2026-07-23. Its package job
+passed, while both Python CI jobs failed during test collection because the bare `pytest` command
+did not include repository-root tooling modules. That CI configuration issue is a public-release
+blocker and does not alter the recorded exact-index contents.
+
 ## Audited scope
 
 | Scope | Observed state | Result |
@@ -15,7 +20,7 @@ separately authorized first private source commit. This record does not authoriz
 | Refreshed Git index after recording final audit state | 143 added files, 12,760 inserted lines | Passed exact-index checks |
 | Index-export audit tree | 143 release-candidate files | Zero privacy, secret, binary, symlink, or large-file findings |
 | Working tree versus index before final record update | No omitted product-loop source or test files | Complete candidate |
-| Remote | `raiden418/InteroGen`, private, empty, default branch configured as `main` | Correct for a pre-first-commit repository |
+| Remote | `raiden418/InteroGen`, private, root commit `5620da3` on default branch `main` | First private push complete |
 
 The staged snapshot was exported with `git checkout-index` and scanned independently of ignored
 working-tree files. It contains no `sources/`, `evaluation/manual/raw/`, `dist/`, `build/`,
@@ -45,9 +50,11 @@ test result and is not a first-commit blocker.
 ## GitHub controls
 
 - GitHub CLI authentication was verified for `raiden418`.
-- The remote repository is private, unarchived, enabled, and empty (`size: 0`).
-- The Dependabot alert endpoint returned zero current alerts.
+- The remote repository is private, unarchived, enabled, and contains root commit `5620da3`.
+- The post-push Dependabot alert endpoint returned zero open vulnerability alerts.
 - Automated security fixes are enabled.
+- The first package-build job passed; Python 3.11 and 3.13 CI failed at test collection because
+  repository-root `evaluation` and `scripts` modules were absent from the bare-pytest import path.
 - Private vulnerability reporting is not enabled; as previously accepted, this remains a public-
   release blocker rather than a private first-source-commit blocker.
 - Branch protection cannot currently be enabled for this private repository under the present
@@ -56,10 +63,11 @@ test result and is not a first-commit blocker.
 
 ## Remaining gates
 
-1. **Commit authority:** `git commit` requires a separate explicit maintainer instruction.
-2. **Remote authority:** `git push` requires a separate explicit maintainer instruction.
-3. **Public-release controls:** private vulnerability reporting and branch/required-check controls
-   remain unresolved as recorded above. The private first source commit does not satisfy them.
+1. **CI:** correct the test import path and obtain passing Python 3.11, Python 3.13, and package jobs.
+2. **Public-release controls:** private vulnerability reporting and branch/required-check controls
+   remain unresolved as recorded above.
+3. **Additional security disposition:** secret scanning is disabled; decide whether CodeQL is a
+   mandatory first-public-release control.
 
 Any later content change requires at least patch hygiene and privacy scanning to be repeated; code,
 test, dependency, or packaging changes require the corresponding validation checks again.

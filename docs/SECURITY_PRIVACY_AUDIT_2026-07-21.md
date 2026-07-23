@@ -1,8 +1,8 @@
-# Security and privacy audit — 2026-07-21, refreshed 2026-07-22
+# Security and privacy audit — 2026-07-21, refreshed 2026-07-23
 
-> Product-loop refresh note: after the positioning and standards revision, the working-tree scan
-> covered 142 candidate files with zero findings. Earlier exact staged-index results below no
-> longer cover the changed files; the refreshed index review remains open before commit.
+> Post-push refresh note: the revised 143-file staged index was exported and scanned with zero
+> findings before root commit `5620da3` was pushed privately on 2026-07-23. The first remote CI run
+> exposed a test import-path defect; package construction still passed.
 
 ## Scope and decision
 
@@ -13,9 +13,10 @@ build output, and model weights are outside the candidate tree and are not relea
 Private Twitter archive import, validation, and specialised review-benchmark source files were
 removed from the public candidate during the positioning refresh.
 
-The source tree is suitable for a first **pre-alpha** commit after the maintainer completes the
-staged-index review in `docs/COMMIT_CANDIDATE_REVIEW.md`. This decision does not approve any model
-as a scientific baseline or any use with personal, clinical, or high-impact data.
+The reviewed source tree completed its first private **pre-alpha** commit. Public release remains
+blocked by failed Python CI, private vulnerability reporting, and default-branch protection. This
+decision does not approve any model as a scientific baseline or any use with personal, clinical,
+or high-impact data.
 
 ## Checks performed
 
@@ -107,9 +108,10 @@ dependency.
    any further staged-content change.
 5. Local model output remains untrusted and may reproduce identifiers or unsafe interpretations.
    No model output should be committed without case-level review and provenance.
-6. The remote repository exists but is private and empty. Private vulnerability reporting is
-   deferred until the public transition; branch protection must be verified after the reviewed
-   commit is pushed.
+6. The remote repository is private and contains root commit `5620da3`. Private vulnerability
+   reporting remains deferred until the public transition. Branch protection is unavailable for
+   this private repository under the current plan and must be enabled after a plan or visibility
+   change; no further release push should bypass that transition control.
 7. This was a source and configuration review, not a penetration test, formal privacy impact
    assessment, ethics review, or scientific validation.
 ## Release boundary

@@ -175,11 +175,18 @@ interogen/
 - [ ] Complete the Gemma 3 12B cross-family control under v0.3.1.
 - [ ] Human-review every live-model boundary failure before promoting any model.
 - [x] Scan the pre-Git release candidate tree for secrets, private hosts, paths, symlinks, and large files.
-- [ ] Refresh the staged index after the product-loop revision, then repeat the privacy, secret,
+- [x] Refresh the staged index after the product-loop revision, then repeat the privacy, secret,
   and full-diff review against that exact index before commit.
+- [ ] Restore green GitHub Actions runs for Python 3.11 and 3.13 after the first-push test-path
+  failure is corrected.
+- [ ] At the public-visibility transition, enable private vulnerability reporting and protect
+  `main` with the passing Python and package-build checks required.
+- [ ] Enable secret scanning and decide whether CodeQL code scanning is required for the first
+  public release; record any accepted omission explicitly.
 
 The unchecked Gemma and human model-review items block **model promotion**, not the first pre-alpha
-source commit. The exact staged-index review remains mandatory before that commit.
+source commit. The exact staged-index review and private first source commit are complete. Public
+release remains blocked by the failed first-push CI run and the GitHub controls above.
 
 The required first-stage test substrate is the deterministic rule fixture plus mocked provider
 responses. No live small language model is required for CI or the first source commit. Qwen 3 4B
