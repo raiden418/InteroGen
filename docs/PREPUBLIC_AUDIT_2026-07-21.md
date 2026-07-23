@@ -1,16 +1,15 @@
 # InteroGen pre-public audit — 2026-07-21, refreshed 2026-07-23
 
-> **Post-push status:** product-loop review, exact-index review, and the first private source commit
-> are complete. Public release remains blocked by failed Python CI and unavailable public-release
-> GitHub controls.
+> **Public-release status:** product-loop review, exact-index review, cross-version CI, and GitHub
+> repository controls are complete. The source repository became public on 2026-07-23.
 
 ## Decision
 
-The reviewed source was pushed privately as root commit `5620da3`. Its package job passed, but the
-Python 3.11 and 3.13 jobs failed during collection because the bare `pytest` invocation omitted
-repository-root `evaluation` and `scripts` modules. Public release is not ready until the corrected
-configuration passes remotely and the remaining GitHub controls are enabled or explicitly
-dispositioned.
+The reviewed source was pushed as root commit `5620da3`. Follow-up commits `cf742e5` and `74a6d95`
+corrected the CI import path and an ANSI-sensitive CLI safety assertion. Commit `74a6d95` passed
+Python 3.11, Python 3.13, and package jobs before the repository became public. Private
+vulnerability reporting, protected `main`, Secret scanning with push protection, and CodeQL
+default scanning are enabled.
 
 No local LLM is accepted as a reference baseline. All reported model figures are synthetic
 engineering boundary regressions, not scientific, clinical, physiological, cultural, or
@@ -112,13 +111,13 @@ the Gemma terms, remain outside this repository, and cannot be redistributed und
 - Expanded the source archive to include reviewed governance, documentation, tests, protocols, and
   the complete synthetic pilot while excluding raw runs and private artefacts.
 
-## Remaining maintainer actions before public release
+## Completed public-release controls
 
-1. Correct the pytest import path and obtain green Python 3.11, Python 3.13, and package jobs.
-2. Reinspect and rescan any follow-up staged patch before committing it.
-3. At the visibility transition, enable private vulnerability reporting and protect `main` with
-   required passing CI checks.
-4. Enable secret scanning and decide whether CodeQL is required; record any accepted omission.
+1. Python 3.11, Python 3.13, and package jobs pass on the public head.
+2. Private vulnerability reporting is enabled.
+3. `main` requires strict, current Python and package checks; administrator enforcement, linear
+   history, and conversation resolution are enabled; force pushes and deletion are disabled.
+4. Secret scanning, push protection, and CodeQL default analysis are enabled.
 
 ## Open scientific and governance limitations
 

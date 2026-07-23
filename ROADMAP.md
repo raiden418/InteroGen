@@ -177,16 +177,16 @@ interogen/
 - [x] Scan the pre-Git release candidate tree for secrets, private hosts, paths, symlinks, and large files.
 - [x] Refresh the staged index after the product-loop revision, then repeat the privacy, secret,
   and full-diff review against that exact index before commit.
-- [ ] Restore green GitHub Actions runs for Python 3.11 and 3.13 after the first-push test-path
+- [x] Restore green GitHub Actions runs for Python 3.11 and 3.13 after the first-push test-path
   failure is corrected.
-- [ ] At the public-visibility transition, enable private vulnerability reporting and protect
+- [x] At the public-visibility transition, enable private vulnerability reporting and protect
   `main` with the passing Python and package-build checks required.
-- [ ] Enable secret scanning and decide whether CodeQL code scanning is required for the first
-  public release; record any accepted omission explicitly.
+- [x] Enable Secret scanning with push protection and CodeQL default scanning for the first public
+  release.
 
 The unchecked Gemma and human model-review items block **model promotion**, not the first pre-alpha
-source commit. The exact staged-index review and private first source commit are complete. Public
-release remains blocked by the failed first-push CI run and the GitHub controls above.
+source release. The exact-index review, green cross-version CI, public transition, and GitHub
+repository controls are complete.
 
 The required first-stage test substrate is the deterministic rule fixture plus mocked provider
 responses. No live small language model is required for CI or the first source commit. Qwen 3 4B

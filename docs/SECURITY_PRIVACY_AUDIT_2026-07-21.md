@@ -13,10 +13,10 @@ build output, and model weights are outside the candidate tree and are not relea
 Private Twitter archive import, validation, and specialised review-benchmark source files were
 removed from the public candidate during the positioning refresh.
 
-The reviewed source tree completed its first private **pre-alpha** commit. Public release remains
-blocked by failed Python CI, private vulnerability reporting, and default-branch protection. This
-decision does not approve any model as a scientific baseline or any use with personal, clinical,
-or high-impact data.
+The reviewed source tree completed its first public **pre-alpha** source release after green Python
+3.11, Python 3.13, package, and CodeQL jobs. Private vulnerability reporting, protected `main`,
+Secret scanning, and push protection are enabled. This decision does not approve any model as a
+scientific baseline or any use with personal, clinical, or high-impact data.
 
 ## Checks performed
 
@@ -108,10 +108,10 @@ dependency.
    any further staged-content change.
 5. Local model output remains untrusted and may reproduce identifiers or unsafe interpretations.
    No model output should be committed without case-level review and provenance.
-6. The remote repository is private and contains root commit `5620da3`. Private vulnerability
-   reporting remains deferred until the public transition. Branch protection is unavailable for
-   this private repository under the current plan and must be enabled after a plan or visibility
-   change; no further release push should bypass that transition control.
+6. The remote repository is public. `main` requires the passing Python 3.11, Python 3.13, and
+   package checks with administrator enforcement, linear history, and resolved conversations.
+   Private vulnerability reporting, Secret scanning, push protection, and CodeQL default analysis
+   are enabled.
 7. This was a source and configuration review, not a penetration test, formal privacy impact
    assessment, ethics review, or scientific validation.
 ## Release boundary
