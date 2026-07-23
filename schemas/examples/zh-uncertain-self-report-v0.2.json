@@ -1,0 +1,37 @@
+{
+  "schema_version": "0.2",
+  "record_id": "zh-uncertain-001",
+  "text": "心里像压着一块石头，但我也不太确定这句话是否准确。",
+  "language": "zh",
+  "language_variety": "zh-CN",
+  "source_type": "synthetic_example",
+  "consent_tier": "public_example",
+  "context": null,
+  "evidence_spans": [
+    {
+      "span_id": "span-001",
+      "text": "压着一块石头",
+      "start": 3,
+      "end": 9,
+      "body_reference": "心里",
+      "metaphor_domains": ["pressure", "weight"],
+      "literal_gloss": "由石头形成的重量与压迫意象",
+      "annotator_confidence": 0.9
+    }
+  ],
+  "self_report": {
+    "pleasantness": -0.4,
+    "activation": 0.1,
+    "report_basis": "distant_retrospective",
+    "dimension_confidence": 0.35,
+    "expression_fit": 0.55,
+    "speaker_correction": "这只是一个近似说法。",
+    "uncertainty_note": "已经过了一段时间，无法恢复当时的精确体验。"
+  },
+  "provenance": {
+    "collection_protocol": "synthetic-pilot-v0.2",
+    "license": "Apache-2.0",
+    "review_status": "reviewed",
+    "source_uri": null
+  }
+}

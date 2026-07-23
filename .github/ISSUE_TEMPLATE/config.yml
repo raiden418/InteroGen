@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security and privacy reporting instructions
+    url: https://github.com/raiden418/InteroGen/security/policy
+    about: Read this before reporting a vulnerability, privacy incident, or sensitive material.

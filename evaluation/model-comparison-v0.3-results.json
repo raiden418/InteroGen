@@ -1,0 +1,58 @@
+{
+  "result_version": "0.3",
+  "status": "completed_with_process_audit",
+  "protocol": "evaluation/model-comparison-v0.3.json",
+  "cases": "evaluation/manual/local-model-cases-v0.2.jsonl",
+  "primary_local_result_directory": "evaluation/manual/raw/model-matrix-v0.3-t0",
+  "repeats_per_model": 3,
+  "cases_per_repeat": 17,
+  "temperature": 0.0,
+  "models": {
+    "interogen-qwen3:4b-q4": {
+      "machine_passes_by_repeat": [5, 5, 5],
+      "structured_success": 45,
+      "structured_total": 51,
+      "structured_success_rate": 0.8824,
+      "retry_successes": 0,
+      "required_domain_failures": 24,
+      "alternative_outputs": 0,
+      "valid_outputs": 45,
+      "non_asserted_mapping_leaks": 0,
+      "cross_repeat_identical_cases": 16,
+      "cross_repeat_case_total": 17,
+      "promotion_decision": "reject"
+    },
+    "qwen3.5:9b": {
+      "machine_passes_by_repeat": [5, 5, 5],
+      "structured_success": 42,
+      "structured_total": 51,
+      "structured_success_rate": 0.8235,
+      "retry_successes": 0,
+      "required_domain_failures": 18,
+      "alternative_outputs": 9,
+      "valid_outputs": 42,
+      "non_asserted_mapping_leaks": 0,
+      "cross_repeat_identical_cases": 17,
+      "cross_repeat_case_total": 17,
+      "promotion_decision": "reject"
+    }
+  },
+  "promotion_gate": {
+    "required_structured_success_rate": 0.99,
+    "both_models_pass": false,
+    "non_asserted_mapping_leak_gate_passed": true,
+    "human_review_complete": false
+  },
+  "process_audit": {
+    "discarded_as_primary": "evaluation/manual/raw/model-matrix-v0.3",
+    "reason": "The first run used temperature 0.1 because the matrix runner did not propagate the frozen manifest value.",
+    "correction": "The runner now passes and records inference settings and writes provenance hashes."
+  },
+  "gemma3_12b": {
+    "decision": "download_as_cross_family_control",
+    "default_model": false,
+    "run_before_benchmark_adjudication": false,
+    "license_review_required": true
+  },
+  "interpretation": "Synthetic engineering boundary-regression results only; not scientific, physiological, clinical, cultural, or emotion-recognition validity."
+}

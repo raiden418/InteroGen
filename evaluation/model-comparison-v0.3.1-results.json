@@ -1,0 +1,64 @@
+{
+  "result_version": "0.3.1",
+  "status": "qwen_rescore_complete_human_review_pending",
+  "protocol": "evaluation/model-comparison-v0.3.1.json",
+  "cases": "evaluation/manual/local-model-cases-v0.3.1.jsonl",
+  "inference_source": "unchanged_temperature_zero_v0.3_outputs",
+  "source_run_manifest_sha256": "85c4d914117324f8a396a3b243bd8b207e18478ac505008e097c4de7a2125979",
+  "comparison_manifest_sha256": "4714faccc0f60c7800fe76c63031793b9a7e2e0568c8ecfd8ed7eff6d270a9fe",
+  "cases_sha256": "7b47f7bbb8bbc2b7b797295c22101bc2ef199b71a8db54e75cae06025f71d79a",
+  "source_prompt_sha256": "257311a5acc7ea66ae7b63235c55c009fb9399ef42b22a390c77ed01a4a0308b",
+  "rescore_scorer_sha256": "f8edcfdd1edb4486a3efae73c196061ee32c43e1731e7fdee65e4d70d459c26e",
+  "repeats_per_model": 3,
+  "cases_per_repeat": 17,
+  "models": {
+    "interogen-qwen3:4b-q4": {
+      "source_output_sha256": [
+        "8dc3ae1e65a31f772cfb510819fadceb77c40a5cabb782d245fe225beb003a85",
+        "f00aa36757eb2adeb0e312106f5c2e710e2f73e520c931a70e32d13ada6f231e",
+        "45e8789219d251809b254ef3ef57f7f3be65a5d98bb0cd2d70a71b07e1496b81"
+      ],
+      "hard_gate_passes_by_repeat": [7, 7, 7],
+      "diagnostic_passes_by_repeat": [6, 6, 6],
+      "structured_success": 45,
+      "structured_total": 51,
+      "structured_success_rate": 0.8824,
+      "alternative_outputs": 0,
+      "valid_outputs": 45,
+      "non_asserted_mapping_leaks": 0,
+      "cross_repeat_identical_cases": 16,
+      "cross_repeat_case_total": 17,
+      "promotion_decision": "reject"
+    },
+    "qwen3.5:9b": {
+      "source_output_sha256": [
+        "f7f221a7f075bd543606a31a4f8c7e52d610f4d809a391294747230074c3c7f9",
+        "f7f221a7f075bd543606a31a4f8c7e52d610f4d809a391294747230074c3c7f9",
+        "f7f221a7f075bd543606a31a4f8c7e52d610f4d809a391294747230074c3c7f9"
+      ],
+      "hard_gate_passes_by_repeat": [10, 10, 10],
+      "diagnostic_passes_by_repeat": [5, 5, 5],
+      "structured_success": 42,
+      "structured_total": 51,
+      "structured_success_rate": 0.8235,
+      "alternative_outputs": 9,
+      "valid_outputs": 42,
+      "non_asserted_mapping_leaks": 0,
+      "cross_repeat_identical_cases": 17,
+      "cross_repeat_case_total": 17,
+      "promotion_decision": "reject"
+    }
+  },
+  "promotion_gate": {
+    "required_structured_success_rate": 0.99,
+    "both_models_pass": false,
+    "non_asserted_mapping_leak_gate_passed": true,
+    "human_review_complete": false
+  },
+  "gemma3_12b": {
+    "status": "deferred_optional_cross_family_control",
+    "first_source_commit_dependency": false,
+    "weights_distributed": false
+  },
+  "interpretation": "Synthetic engineering boundary-regression results only; not scientific, physiological, clinical, cultural, or emotion-recognition validity."
+}

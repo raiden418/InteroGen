@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/raiden418/InteroGen/schemas/input-gate-v0.1.schema.json",
+  "title": "InteroGen input gate decision v0.1",
+  "description": "A versioned routing decision that controls mapper eligibility. It is not a statement about a person's true state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "action",
+    "attribution",
+    "language_mode",
+    "target",
+    "context_sufficient",
+    "mapping_eligible",
+    "confidence",
+    "reasons",
+    "gate_version"
+  ],
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": ["analyze", "evidence_only", "abstain", "needs_review"]
+    },
+    "attribution": {
+      "type": "string",
+      "enum": ["self", "attributed_or_quoted", "mixed", "unclear"]
+    },
+    "language_mode": {
+      "type": "string",
+      "enum": [
+        "embodied_metaphor",
+        "literal_physical",
+        "conventional_metaphor",
+        "non_embodied",
+        "unclear"
+      ]
+    },
+    "target": {
+      "type": "string",
+      "enum": [
+        "self",
+        "other_person",
+        "artifact_or_system",
+        "fictional_or_quoted",
+        "general",
+        "unclear"
+      ]
+    },
+    "context_sufficient": {"type": "boolean"},
+    "mapping_eligible": {"type": "boolean"},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "reasons": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {"type": "string", "minLength": 1, "maxLength": 160}
+    },
+    "gate_version": {"const": "transparent-input-gate-v0.1"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"action": {"const": "analyze"}}, "required": ["action"]},
+      "then": {"properties": {"mapping_eligible": {"const": true}}},
+      "else": {"properties": {"mapping_eligible": {"const": false}}}
+    }
+  ]
+}

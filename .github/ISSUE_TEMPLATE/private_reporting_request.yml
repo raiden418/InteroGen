@@ -1,0 +1,24 @@
+name: Private reporting request
+description: Ask maintainers to enable a private reporting path without disclosing incident details.
+title: "[Private reporting request]"
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Do not add names, narratives, credentials, host details, affected records, reproduction steps, or any other incident information. Leave the title generic. This form only asks maintainers to provide a private reporting path.
+  - type: dropdown
+    id: category
+    attributes:
+      label: General category
+      description: Select a broad category only. Do not identify a person, record, service, or system.
+      options:
+        - Security vulnerability
+        - Privacy or sensitive-data incident
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Public-content safety
+      options:
+        - label: This request contains no incident details, personal data, credentials, identifying information, or reproduction steps.
+          required: true

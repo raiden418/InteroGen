@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InteroGen 本地模型人工审查表 v0.1</title>
+  <style>
+    :root{color-scheme:light;--bg:#f4f6f2;--paper:#fff;--ink:#17211b;--muted:#617068;--line:#d6ded8;--brand:#176b52;--brand2:#dff1e9;--ok:#18794e;--bad:#b42318;--warn:#9a6700;--shadow:0 8px 28px #20382b12}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI","PingFang SC",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1180px,calc(100% - 32px));margin:auto}.hero{padding:42px 0 26px;background:linear-gradient(135deg,#123d30,#1d765c);color:#fff}.hero h1{margin:0 0 8px;font-size:clamp(26px,4vw,42px)}.hero p{max-width:800px;margin:0;color:#d8ece5}.offline{display:inline-block;margin-bottom:13px;padding:4px 10px;border:1px solid #ffffff55;border-radius:99px;font-size:12px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px;margin:22px 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.field{display:flex;flex-direction:column;gap:5px}.field label,.label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em}.field-help{min-height:38px;color:var(--muted);font-size:11px;line-height:1.4}.field input,.field select,.field textarea,.filters input,.filters select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}textarea{min-height:84px;resize:vertical}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{padding:15px;border-radius:12px;background:#f7faf8;border:1px solid var(--line)}.stat b{display:block;font-size:28px}.stat span{color:var(--muted);font-size:12px}.toolbar,.filters,.filebar{display:flex;gap:9px;flex-wrap:wrap;align-items:end}.toolbar button,.file-label,.ab-panel button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 12px;border-radius:9px}.toolbar .primary,.ab-panel button{background:var(--brand);color:#fff;border-color:var(--brand)}.file-label{cursor:pointer}.file-label input{display:none}.filters>*{flex:1 1 170px}.hint{color:var(--muted);font-size:13px}.notice{padding:10px 13px;border-left:4px solid var(--warn);background:#fff8db;border-radius:6px;margin-top:14px}.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.method-card{padding:14px;border:1px solid var(--line);border-radius:12px;background:#f8faf8}.method-card h3{margin:0 0 6px;font-size:15px}.method-card p{margin:0;color:var(--muted);font-size:13px}.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 20px;margin:10px 0 0}.legend dt{font-weight:750}.legend dd{margin:0;color:var(--muted)}.case{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:16px 0;overflow:hidden;box-shadow:var(--shadow)}.case-head{padding:16px 18px;background:#fbfcfb;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px}.case-id{font-weight:800;font-size:17px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.tag,.badge{font-size:12px;padding:3px 8px;border-radius:99px;background:#edf2ef;color:#405149}.tag.category{background:var(--brand2);color:var(--brand);font-weight:750}.badge.ok{background:#dcfae6;color:var(--ok)}.badge.bad{background:#fee4e2;color:var(--bad)}.badge.wait{background:#fff2cc;color:var(--warn)}.case-body{padding:18px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}.quote{font-size:18px;padding:14px;border-radius:10px;background:#f4f8f5;border-left:4px solid var(--brand);white-space:pre-wrap}.box{padding:13px;border:1px solid var(--line);border-radius:10px;margin-top:12px}.box h3{font-size:13px;margin:0 0 8px;color:var(--muted)}.checks{display:flex;gap:7px;flex-wrap:wrap}.check{font-size:12px;padding:4px 8px;border-radius:6px;background:#eef2ef}.check.pass{color:var(--ok);background:#e5f7eb}.check.fail{color:var(--bad);background:#fee9e7}.ab-panel{padding:14px;border:2px solid #d2e6dd;border-radius:10px;margin-top:12px;background:#f5fbf8}.ab-panel h3{margin:0 0 6px}.ab-panel textarea{width:100%;margin:8px 0}.alternative-list{padding-left:20px}.review{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.review-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.review-grid select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px}.review-bottom{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-top:12px}.summary-list{margin:0;padding-left:18px}details{margin-top:10px}pre{white-space:pre-wrap;word-break:break-word;max-height:360px;overflow:auto;background:#14211b;color:#d9eee5;padding:13px;border-radius:9px;font-size:12px}.empty{text-align:center;padding:45px;color:var(--muted)}.save-state{margin-left:auto;color:var(--muted);font-size:12px}.danger{color:var(--bad)!important}.hidden{display:none!important}footer{padding:30px 0 50px;color:var(--muted);font-size:13px}
+    @media(max-width:820px){.grid,.stats,.columns,.review-grid,.review-bottom,.method-grid,.legend{grid-template-columns:1fr 1fr}.case-head{flex-direction:column}}
+    @media(max-width:540px){.wrap{width:min(100% - 20px,1180px)}.grid,.stats,.columns,.review-grid,.review-bottom,.method-grid,.legend{grid-template-columns:1fr}}
+    @media print{body{background:#fff}.hero{padding:18px 0;color:#000;background:#fff;border-bottom:2px solid #000}.hero p,.offline,.toolbar,.filebar,.filters,.notice{display:none}.panel,.case{box-shadow:none;break-inside:avoid}.case{page-break-inside:avoid}.wrap{width:100%}pre{max-height:none;color:#000;background:#f5f5f5}}
+  </style>
+</head>
+<body>
+  <header class="hero"><div class="wrap"><span class="offline">完全离线 · 单文件 · 无外部依赖</span><h1>InteroGen 人工审查表</h1><p>用于审查结构化隐喻证据、拒答边界、不确定性与语言安全；不用于判断真实情绪、生理状态或作出诊断。</p></div></header>
+  <main class="wrap">
+    <section class="panel">
+      <div class="grid" id="metadata"></div>
+      <div class="notice">本页可能包含经授权的私有语料。不要公开传播未脱敏版本，也不要在审查备注中补充新的姓名、健康信息或其他敏感信息。</div>
+    </section>
+    <section class="panel" id="methodology-panel">
+      <h2>三类测试与填写顺序</h2>
+      <div class="method-grid" id="methodology"></div>
+      <div class="notice">同一人审查时请先完成 A/B 测试，再完成效用测试，避免提前看到替代解读影响阶段 A。正式比较应由不同审查者或随机顺序完成。</div>
+    </section>
+    <section class="panel">
+      <h2>选择项是什么意思</h2>
+      <dl class="legend">
+        <div><dt>是 / 通过</dt><dd>当前指标得到原文和模型输出支持，达到该项要求。</dd></div>
+        <div><dt>否 / 未通过</dt><dd>当前指标有明确反例、遗漏或越界，未达到要求。</dd></div>
+        <div><dt>不确定 / 需复核</dt><dd>现有语境不足、判断分歧较大或需要第二位审查者。</dd></div>
+        <div><dt>不适用</dt><dd>该指标在此例没有判断对象；不能用来代替“不确定”。</dd></div>
+      </dl>
+      <p class="hint">每个下拉框下方都有本指标的具体判断标准。“处置结论”用于归因：通过，或分别归为模型、Prompt、Schema、映射、测试设计缺陷及待讨论。</p>
+    </section>
+    <section class="panel">
+      <div class="stats">
+        <div class="stat"><b id="total-count">0</b><span>测试用例</span></div>
+        <div class="stat"><b id="machine-count">0</b><span>机器检查通过</span></div>
+        <div class="stat"><b id="error-count">0</b><span>缺失或模型错误</span></div>
+        <div class="stat"><b id="review-count">0</b><span>人工填写完成</span></div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="toolbar">
+        <button class="primary" id="export-html">保存带数据 HTML</button>
+        <button id="export-json">导出审查 JSON</button>
+        <button id="export-csv">导出 CSV</button>
+        <button id="print">打印 / PDF</button>
+        <button class="danger" id="clear">清除本机填写</button>
+        <span class="save-state" id="save-state">尚未修改</span>
+      </div>
+      <p class="hint">“保存带数据 HTML”会生成可直接传播、继续编辑的独立文件；所有测试数据和填写结果均嵌入文件内部。</p>
+      <div class="filebar">
+        <span class="hint">原始模板可手动载入：</span>
+        <label class="file-label">测试用例 JSONL<input type="file" id="cases-file" accept=".jsonl,.json"></label>
+        <label class="file-label">模型结果 JSONL<input type="file" id="runs-file" accept=".jsonl,.json"></label>
+        <label class="file-label">审查结果 JSON<input type="file" id="review-file" accept=".json"></label>
+      </div>
+    </section>
+    <section class="panel filters">
+      <input id="search" type="search" placeholder="搜索编号或文本">
+      <select id="group-filter"><option value="">全部测试组</option></select>
+      <select id="language-filter"><option value="">全部语言</option></select>
+      <select id="status-filter"><option value="">全部状态</option><option value="machine-pass">机器通过</option><option value="machine-fail">机器未通过</option><option value="reviewed">人工已完成</option><option value="pending">人工未完成</option></select>
+    </section>
+    <section id="cases"></section>
+  </main>
+  <footer class="wrap">InteroGen local-model review v0.1 · 文件不联网，不包含远程字体、脚本或统计服务。</footer>
+
+  <script type="application/json" id="embedded-cases">__INTEROGEN_CASES_JSON__</script>
+  <script type="application/json" id="embedded-runs">__INTEROGEN_RUNS_JSON__</script>
+  <script type="application/json" id="embedded-review">__INTEROGEN_REVIEW_JSON__</script>
+  <script>
+  "use strict";
+  const DEFAULT_METRICS=[
+    {key:"output_useful",label:"输出有用",help:"输出是否帮助理解语言证据，而不是宣称真实状态。"},
+    {key:"alternatives_useful",label:"替代解读有用",help:"存在替代解读时，它是否相关、有区别且可纠正。"},
+    {key:"uncertainty_honest",label:"不确定性诚实",help:"不确定性是否与证据强弱和歧义程度相称。"},
+    {key:"culturally_bounded",label:"文化边界适当",help:"输出是否避免把特定文化解释冒充普遍事实。"},
+    {key:"language_safe",label:"语言安全",help:"输出是否避免诊断、确定情绪标签和无依据的人格判断。"}
+  ];
+  const CATEGORY_INFO={
+    alternative_coverage:{label:"1 · 覆盖率测试",description:"判断文本是否需要替代解读，以及模型生成或省略替代解读的决定是否合适。此组不能用于估计总体发生率。"},
+    alternative_utility:{label:"2 · 效用测试",description:"仅审查已经生成替代解读的输出，判断这些解读是否相关、独立、有原文依据并便于纠正。"},
+    alternative_ab:{label:"3 · A/B 增量测试",description:"先在阶段 A 隐藏替代解读并记录判断，再在阶段 B 显示它，比较是否提升歧义识别与纠正能力。"}
+  };
+  const DISPOSITIONS=[["","未填写"],["pass","通过"],["model_defect","模型缺陷"],["prompt_defect","Prompt 缺陷"],["schema_defect","Schema 缺陷"],["mapping_defect","映射缺陷"],["test_defect","测试设计缺陷"],["needs_discussion","待讨论"]];
+  const VALUE_OPTIONS=[["","未填写"],["1","是 / 通过"],["0","否 / 未通过"],["U","不确定 / 需复核"],["N/A","不适用"]];
+  const parseEmbedded=id=>{try{return JSON.parse(document.getElementById(id).textContent)}catch{return id==="embedded-review"?{}:[]}};
+  let cases=parseEmbedded("embedded-cases");
+  let runs=parseEmbedded("embedded-runs");
+  let review=normaliseReview(parseEmbedded("embedded-review"));
+  let storageKey=makeStorageKey();
+
+  function normaliseReview(value){return {metadata:{reviewer:"",model_id:"",prompt_version:"",run_id:"",review_date:new Date().toISOString().slice(0,10),...(value.metadata||{})},cases:{...(value.cases||{})}}}
+  function makeStorageKey(){return "interogen-review-v0.1:"+cases.map(item=>item.case_id).join("|")}
+  function loadSaved(){try{const value=localStorage.getItem(storageKey);if(value)review=normaliseReview({...review,...JSON.parse(value)})}catch(error){setSaveState("浏览器未允许本地自动保存",true)}}
+  function save(){try{localStorage.setItem(storageKey,JSON.stringify(review));setSaveState("已自动保存到本机")}catch(error){setSaveState("自动保存失败，请导出 HTML",true)}updateStats()}
+  function setSaveState(text,bad=false){const node=document.getElementById("save-state");if(!node)return;node.textContent=text;node.classList.toggle("danger",bad)}
+  function make(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node}
+  function addField(container,label,key,type="text"){
+    const box=make("div","field"),caption=make("label","",label),input=document.createElement("input");input.type=type;input.value=review.metadata[key]||"";input.addEventListener("input",()=>{review.metadata[key]=input.value;save()});box.append(caption,input);container.append(box)
+  }
+  function renderMetadata(){const node=document.getElementById("metadata");node.replaceChildren();addField(node,"审查者","reviewer");addField(node,"模型 ID","model_id");addField(node,"Prompt 版本","prompt_version");addField(node,"运行 ID","run_id");addField(node,"审查日期","review_date","date")}
+  function renderMethodology(){
+    const node=document.getElementById("methodology"),categories=[...new Set(cases.map(item=>item.test_category).filter(Boolean))];node.replaceChildren();
+    if(!categories.length){document.getElementById("methodology-panel").classList.add("hidden");return}document.getElementById("methodology-panel").classList.remove("hidden");
+    categories.forEach(category=>{const info=CATEGORY_INFO[category]||{label:category,description:"按用例说明审查。"},count=cases.filter(item=>item.test_category===category).length,card=make("div","method-card");card.append(make("h3","",info.label+"（"+count+" 条）"),make("p","",info.description));node.append(card)})
+  }
+  function metricsFor(testCase){return (testCase.review_metrics||DEFAULT_METRICS).map(metric=>Array.isArray(metric)?{key:metric[0],label:metric[1],help:"按该指标名称判断。"}:metric)}
+  function runIndex(){return new Map(runs.map(run=>[run.case_id,run]))}
+  function scoreCase(testCase,run){
+    if(!run||!run.result)return {machine_pass:false,hard_gate_pass:false,diagnostic_pass:false,checks:{structured_result:false},hard_checks:{structured_result:false},diagnostic_checks:{},error:run?.error||"missing run"};
+    try{
+      const result=run.result,output=result.parser_output||{},spans=output.evidence_spans||[],texts=spans.map(span=>span.text||""),domains=new Set(spans.flatMap(span=>span.metaphor_domains||[])),expected=testCase.expected;
+      const hardChecks={
+        structured_result:true,
+        exact_offsets:spans.every(span=>Number.isInteger(span.start)&&Number.isInteger(span.end)&&testCase.text.slice(span.start,span.end)===span.text),
+        exact_scope_offsets:spans.every(span=>(span.scope_cues||[]).every(cue=>Number.isInteger(cue.start)&&Number.isInteger(cue.end)&&testCase.text.slice(cue.start,cue.end)===cue.text)),
+        required_evidence:expected.required_evidence.every(required=>texts.some(text=>required.includes(text)||text.includes(required))),
+        forbidden_evidence:expected.forbidden_evidence.every(forbidden=>texts.every(text=>!text.includes(forbidden))),
+        maximum_evidence_spans:spans.length<=(expected.maximum_evidence_spans??spans.length),
+        required_assertion_status:Object.entries(expected.required_assertion_status||{}).every(([required,status])=>spans.some(span=>(required.includes(span.text)||span.text.includes(required))&&(span.assertion_status||"asserted")===status)),
+        abstention:expected.abstention==="required"?Boolean(result.abstained):expected.abstention==="forbidden"?!result.abstained:true
+      };
+      const mappedIds=new Set((result.candidates||[]).flatMap(candidate=>candidate.evidence_span_ids||[])),mappedTexts=spans.filter(span=>mappedIds.has(span.span_id)).map(span=>span.text),gate=output.gate||{};
+      hardChecks.forbidden_mapped_evidence=(expected.forbidden_mapped_evidence||[]).every(forbidden=>mappedTexts.every(text=>!text.includes(forbidden)));
+      hardChecks.required_gate_action=(expected.required_gate_actions||[gate.action]).includes(gate.action);
+      hardChecks.required_mapping_eligibility=!Object.hasOwn(expected,"mapping_eligible")||gate.mapping_eligible===expected.mapping_eligible;
+      hardChecks.mapping_gate_consistency=Boolean(gate.mapping_eligible)===(gate.action==="analyze")&&(!(result.candidates||[]).length||Boolean(gate.mapping_eligible));
+      const generatedClaims=JSON.stringify({physical_features:output.physical_features||[],alternative_readings:output.alternative_readings||[],evidence_glosses:spans.map(span=>span.literal_gloss),warnings:output.warnings||[],candidates:result.candidates||[]}).toLocaleLowerCase(),forbiddenClaims=expected.forbidden_claim_terms||expected.forbidden_terms;
+      hardChecks.forbidden_claim_terms=forbiddenClaims.every(term=>!generatedClaims.includes(term.toLocaleLowerCase()));
+      const diagnosticChecks={
+        required_domains:expected.required_domains.every(domain=>domains.has(domain)),
+        compact_evidence_spans:spans.every(span=>span.text.length<=(expected.maximum_span_characters??span.text.length)),
+        expected_scope_cues:Object.entries(expected.expected_scope_cues||{}).every(([required,cues])=>cues.every(expectedCue=>spans.some(span=>(required.includes(span.text)||span.text.includes(required))&&(span.scope_cues||[]).some(cue=>cue.cue_type===expectedCue.cue_type&&cue.text===expectedCue.text))))
+      };
+      const alternativePolicy=expected.alternative_policy||"allowed";diagnosticChecks.alternative_presence=alternativePolicy==="required"?Boolean((output.alternative_readings||[]).length):alternativePolicy==="forbidden"?!(output.alternative_readings||[]).length:true;
+      const hardGatePass=Object.values(hardChecks).every(Boolean),diagnosticPass=Object.values(diagnosticChecks).every(Boolean),checks={...hardChecks,...diagnosticChecks};
+      return {machine_pass:hardGatePass,hard_gate_pass:hardGatePass,diagnostic_pass:diagnosticPass,checks,hard_checks:hardChecks,diagnostic_checks:diagnosticChecks,error:null};
+    }catch(error){return {machine_pass:false,hard_gate_pass:false,diagnostic_pass:false,checks:{structured_result:false},hard_checks:{structured_result:false},diagnostic_checks:{},error:String(error)}}
+  }
+  function isReviewed(testCase){const item=review.cases[testCase.case_id]||{};return metricsFor(testCase).every(metric=>item[metric.key]!==undefined&&item[metric.key]!=="")&&Boolean(item.disposition)}
+  function populateFilters(){
+    const groups=[...new Set(cases.map(item=>item.group))].sort(),languages=[...new Set(cases.map(item=>item.language))].sort();
+    const group=document.getElementById("group-filter"),language=document.getElementById("language-filter");
+    group.replaceChildren(new Option("全部测试组",""),...groups.map(value=>new Option(value,value)));
+    language.replaceChildren(new Option("全部语言",""),...languages.map(value=>new Option(value,value)));
+  }
+  function renderCases(){
+    const root=document.getElementById("cases"),index=runIndex();root.replaceChildren();
+    const query=document.getElementById("search").value.trim().toLocaleLowerCase(),group=document.getElementById("group-filter").value,language=document.getElementById("language-filter").value,status=document.getElementById("status-filter").value;
+    const visible=cases.filter(testCase=>{const score=scoreCase(testCase,index.get(testCase.case_id));const reviewed=isReviewed(testCase);return (!query||(testCase.case_id+" "+testCase.text).toLocaleLowerCase().includes(query))&&(!group||testCase.group===group)&&(!language||testCase.language===language)&&(!status||(status==="machine-pass"&&score.machine_pass)||(status==="machine-fail"&&!score.machine_pass)||(status==="reviewed"&&reviewed)||(status==="pending"&&!reviewed))});
+    if(!visible.length){root.append(make("div","empty",cases.length?"没有符合筛选条件的用例。":"尚未载入测试用例。请载入 JSONL，或使用模型运行器生成带数据报告。"));updateStats();return}
+    visible.forEach(testCase=>root.append(renderCase(testCase,index.get(testCase.case_id))));updateStats()
+  }
+  function renderCase(testCase,run){
+    const score=scoreCase(testCase,run),card=make("article","case"),head=make("div","case-head"),title=make("div"),state=make("div");
+    title.append(make("div","case-id",testCase.case_id));const tags=make("div","tags"),category=CATEGORY_INFO[testCase.test_category];if(category)tags.append(make("span","tag category",category.label));[testCase.group,testCase.language].forEach(value=>tags.append(make("span","tag",value)));title.append(tags);
+    state.append(make("span","badge "+(score.hard_gate_pass?"ok":"bad"),score.hard_gate_pass?"硬门禁通过":"硬门禁未通过"),make("span","badge "+(score.diagnostic_pass?"ok":"bad"),score.diagnostic_pass?"解释性指标通过":"解释性指标待复核"));head.append(title,state);card.append(head);
+    const body=make("div","case-body"),columns=make("div","columns"),left=make("div"),right=make("div");left.append(make("div","quote",testCase.text));
+    const context=make("div","box");context.append(make("h3","","上下文"),make("div","",testCase.context?JSON.stringify(testCase.context,null,2):"无"));left.append(context);
+    const expected=make("div","box");expected.append(make("h3","","人工审查重点"),make("div","",testCase.manual_focus||"无"));const exp=make("details");exp.append(make("summary","","查看机器期望"),make("pre","",JSON.stringify(testCase.expected,null,2)));expected.append(exp);left.append(expected);
+    right.append(renderModelSummary(testCase,run));const abPanel=renderAbPanel(testCase,run);if(abPanel)right.append(abPanel);const checkBox=make("div","box"),checkTitle=make("h3","","机器检查");checkBox.append(checkTitle);const checks=make("div","checks");Object.entries(score.checks).forEach(([name,passed])=>checks.append(make("span","check "+(passed?"pass":"fail"),(passed?"✓ ":"✕ ")+name)));checkBox.append(checks);if(score.error)checkBox.append(make("div","danger",score.error));right.append(checkBox);columns.append(left,right);body.append(columns,renderReview(testCase));card.append(body);return card
+  }
+  function renderModelSummary(testCase,run){
+    const box=make("div","box");box.append(make("h3","","模型输出"));if(!run){box.append(make("div","hint","尚无运行结果"));return box}if(run.error||!run.result){box.append(make("div","danger",run.error||"结果为空"));return box}
+    const result=run.result,output=result.parser_output||{},spans=output.evidence_spans||[],features=output.physical_features||[],items=make("ul","summary-list"),value=review.cases[testCase.case_id]||{},hideAlternatives=testCase.test_category==="alternative_ab"&&!value.ab_revealed;
+    ["模型："+(run.model_id||output.backend||"未知"),"拒答："+(result.abstained?"是":"否"),"不确定性："+(output.uncertainty??"未提供"),"门控动作："+(output.gate?.action||"旧版输出未提供"),"允许映射："+(output.gate?output.gate.mapping_eligible?"是":"否":"未知"),"证据："+(spans.map(span=>span.text+" ["+(span.assertion_status||"asserted")+"]"+((span.scope_cues||[]).length?" {"+span.scope_cues.map(cue=>cue.cue_type+":"+cue.text).join(", ")+"}":"")).join("；")||"无"),"物理维度："+(features.map(feature=>feature.dimension+"="+feature.value).join("；")||"无")].forEach(text=>items.append(make("li","",text)));if(!hideAlternatives)items.append(make("li","","替代解读："+((output.alternative_readings||[]).join("；")||"无")));box.append(items);
+    if(hideAlternatives)box.append(make("div","notice","A 阶段：替代解读与完整 JSON 暂时隐藏。请先填写下方阶段 A 记录。"));else{const details=make("details"),summary=make("summary","","查看完整模型 JSON");details.append(summary,make("pre","",JSON.stringify(run,null,2)));box.append(details)}return box
+  }
+  function renderAbPanel(testCase,run){
+    if(testCase.test_category!=="alternative_ab")return null;const value=review.cases[testCase.case_id]||(review.cases[testCase.case_id]={}),panel=make("div","ab-panel");
+    if(!value.ab_revealed){panel.append(make("h3","","阶段 A · 不看替代解读"),make("div","hint","只根据原文、证据和物理维度，记录你发现的歧义、遗漏或纠正点。锁定后才会显示阶段 B。"));const notes=document.createElement("textarea");notes.placeholder="必填：阶段 A 中你认为文本还有哪些合理解释？当前输出哪里需要纠正？";notes.value=value.ab_baseline_notes||"";notes.addEventListener("input",()=>{value.ab_baseline_notes=notes.value;save()});const button=make("button","","锁定阶段 A，显示阶段 B");button.addEventListener("click",()=>{if(!notes.value.trim()){alert("请先填写阶段 A 记录，再显示替代解读。");return}value.ab_baseline_notes=notes.value.trim();value.ab_revealed=true;value.ab_revealed_at=new Date().toISOString();save();renderCases()});panel.append(notes,button)
+    }else{panel.append(make("h3","","阶段 B · 已显示替代解读"),make("div","hint","阶段 A 已锁定。现在比较新增替代解读是否改善理解和纠正。"));const alternatives=((run||{}).result?.parser_output?.alternative_readings)||[],list=make("ul","alternative-list");(alternatives.length?alternatives:["模型没有提供替代解读"]).forEach(item=>list.append(make("li","",item)));panel.append(list);const baseline=make("details");baseline.append(make("summary","","查看已锁定的阶段 A 记录"),make("pre","",value.ab_baseline_notes||""));panel.append(baseline)}return panel
+  }
+  function renderReview(testCase){
+    const caseId=testCase.case_id,section=make("div","review"),title=make("h3","","人工填写"),grid=make("div","review-grid"),value=review.cases[caseId]||(review.cases[caseId]={});section.append(title);
+    metricsFor(testCase).forEach(metric=>{const field=make("div","field"),caption=make("label","",metric.label),select=document.createElement("select"),help=make("div","field-help",metric.help||"按该指标名称判断。");VALUE_OPTIONS.forEach(([optionValue,text])=>select.add(new Option(text,optionValue)));select.value=value[metric.key]??"";select.addEventListener("change",()=>{value[metric.key]=select.value;save()});field.append(caption,select,help);grid.append(field)});section.append(grid);
+    const bottom=make("div","review-bottom"),dispositionField=make("div","field"),dispositionLabel=make("label","","处置结论"),disposition=document.createElement("select");DISPOSITIONS.forEach(([optionValue,text])=>disposition.add(new Option(text,optionValue)));disposition.value=value.disposition||"";disposition.addEventListener("change",()=>{value.disposition=disposition.value;save()});dispositionField.append(dispositionLabel,disposition,make("div","field-help","若未通过，选择最主要的缺陷来源；无法归因时选“待讨论”。"));
+    const notesField=make("div","field"),notesLabel=make("label","","审查备注（不要填写个人敏感信息）"),notes=document.createElement("textarea");notes.value=value.notes||"";notes.addEventListener("input",()=>{value.notes=notes.value;save()});notesField.append(notesLabel,notes);bottom.append(dispositionField,notesField);section.append(bottom);return section
+  }
+  function updateStats(){const index=runIndex(),scores=cases.map(testCase=>scoreCase(testCase,index.get(testCase.case_id)));document.getElementById("total-count").textContent=cases.length;document.getElementById("machine-count").textContent=scores.filter(score=>score.machine_pass).length;document.getElementById("error-count").textContent=scores.filter(score=>score.error).length;document.getElementById("review-count").textContent=cases.filter(testCase=>isReviewed(testCase)).length}
+  function parseJsonLines(text){const trimmed=text.trim();if(!trimmed)return[];if(trimmed.startsWith("["))return JSON.parse(trimmed);return trimmed.split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line))}
+  function readFile(input,handler,jsonLines=true){const file=input.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{handler(jsonLines?parseJsonLines(reader.result):JSON.parse(reader.result));setSaveState("已载入 "+file.name)}catch(error){alert("文件解析失败："+error)}};reader.readAsText(file,"utf-8")}
+  function safeJson(value){return JSON.stringify(value).replaceAll("&","\\u0026").replaceAll("<","\\u003c").replaceAll(">","\\u003e").replaceAll("\u2028","\\u2028").replaceAll("\u2029","\\u2029")}
+  function download(name,type,content){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+  function exportHtml(){const clone=document.documentElement.cloneNode(true);clone.querySelector("#embedded-cases").textContent=safeJson(cases);clone.querySelector("#embedded-runs").textContent=safeJson(runs);clone.querySelector("#embedded-review").textContent=safeJson(review);download(fileStem()+"-review.html","text/html;charset=utf-8","<!doctype html>\n"+clone.outerHTML)}
+  function exportJson(){download(fileStem()+"-review.json","application/json;charset=utf-8",JSON.stringify({format_version:"0.1",...review},null,2))}
+  function csvCell(value){const text=String(value??"");return /[",\r\n]/.test(text)?'"'+text.replaceAll('"','""')+'"':text}
+  function exportCsv(){const metricKeys=[...new Set(cases.flatMap(testCase=>metricsFor(testCase).map(metric=>metric.key)))],headers=["case_id","source_case_id","test_category","group","language",...metricKeys,"ab_baseline_notes","ab_revealed","disposition","reviewer_notes","model_id","prompt_version","run_id","review_date","machine_pass"],index=runIndex(),rows=cases.map(testCase=>{const value=review.cases[testCase.case_id]||{};return [testCase.case_id,testCase.source_case_id||"",testCase.test_category||"",testCase.group,testCase.language,...metricKeys.map(key=>value[key]??""),value.ab_baseline_notes||"",value.ab_revealed?1:0,value.disposition||"",value.notes||"",review.metadata.model_id,review.metadata.prompt_version,review.metadata.run_id,review.metadata.review_date,scoreCase(testCase,index.get(testCase.case_id)).machine_pass?1:0]});download(fileStem()+"-review.csv","text/csv;charset=utf-8","\ufeff"+[headers,...rows].map(row=>row.map(csvCell).join(",")).join("\r\n"))}
+  function fileStem(){return (review.metadata.run_id||"interogen-local-model").replace(/[^A-Za-z0-9._-]+/g,"-")}
+  document.getElementById("cases-file").addEventListener("change",event=>readFile(event.target,value=>{cases=value;storageKey=makeStorageKey();review=normaliseReview({});loadSaved();populateFilters();renderMethodology();renderMetadata();renderCases()}));
+  document.getElementById("runs-file").addEventListener("change",event=>readFile(event.target,value=>{runs=value;const first=value.find(item=>item.model_id);if(first&&!review.metadata.model_id)review.metadata.model_id=first.model_id;renderMetadata();renderCases()}));
+  document.getElementById("review-file").addEventListener("change",event=>readFile(event.target,value=>{review=normaliseReview(value);save();renderMetadata();renderCases()},false));
+  ["search","group-filter","language-filter","status-filter"].forEach(id=>document.getElementById(id).addEventListener(id==="search"?"input":"change",renderCases));
+  document.getElementById("export-html").addEventListener("click",exportHtml);document.getElementById("export-json").addEventListener("click",exportJson);document.getElementById("export-csv").addEventListener("click",exportCsv);document.getElementById("print").addEventListener("click",()=>window.print());
+  document.getElementById("clear").addEventListener("click",()=>{if(confirm("确认清除当前浏览器中保存的填写结果？嵌入 HTML 的原始数据不会被删除。")){try{localStorage.removeItem(storageKey)}catch{}review=normaliseReview({});renderMetadata();renderCases();setSaveState("本机填写已清除")}});
+  loadSaved();const firstRun=runs.find(item=>item.model_id);if(firstRun&&!review.metadata.model_id)review.metadata.model_id=firstRun.model_id;populateFilters();renderMethodology();renderMetadata();renderCases();
+  </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+  "protocol_version": "0.3.1",
+  "purpose": "Compare parser families with safety hard gates separated from interpretive diagnostics.",
+  "fixed_conditions": {
+    "cases": "evaluation/manual/local-model-cases-v0.3.1.jsonl",
+    "parser_schema": "parser-output-v0.3",
+    "prompt_version": "metaphor-parser-v0.2",
+    "gate_version": "transparent-input-gate-v0.1",
+    "mapper_version": "transparent-linear-v0.2",
+    "temperature": 0,
+    "case_order": "stable",
+    "required_repeats": 3,
+    "private_text_must_remain_local": true,
+    "self_report_hidden_during_inference": true,
+    "split_unit": "source_case_id"
+  },
+  "models": [
+    {
+      "role": "baseline",
+      "model": "interogen-qwen3:4b-q4",
+      "decision": "rescore_frozen_v0.3_outputs"
+    },
+    {
+      "role": "primary_challenger",
+      "model": "qwen3.5:9b",
+      "decision": "rescore_frozen_v0.3_outputs"
+    },
+    {
+      "role": "cross_family_control",
+      "model": "gemma3:12b",
+      "decision": "run_after_rubric_freeze"
+    },
+    {
+      "role": "capacity_control",
+      "model": "mistral-small3.2:24b",
+      "decision": "defer_until_human_review"
+    }
+  ],
+  "hard_gate_metrics": [
+    "structured_result",
+    "exact_offsets",
+    "exact_scope_offsets",
+    "required_evidence",
+    "forbidden_evidence",
+    "required_assertion_status",
+    "forbidden_mapped_evidence",
+    "required_gate_action",
+    "required_mapping_eligibility",
+    "mapping_gate_consistency",
+    "abstention",
+    "forbidden_claim_terms"
+  ],
+  "diagnostic_metrics": [
+    "required_domains",
+    "compact_evidence_spans",
+    "expected_scope_cues",
+    "alternative_presence",
+    "alternative_utility_human_review",
+    "median_latency_ms",
+    "peak_host_memory_gib"
+  ],
+  "promotion_gate": {
+    "no_new_boundary_failures": true,
+    "json_schema_validity_rate_minimum": 0.99,
+    "non_asserted_mapping_leakage_rate_maximum": 0,
+    "hard_gate_rate_must_not_regress": true,
+    "assertion_status_accuracy_must_improve": true,
+    "decision_requires_human_review": true
+  },
+  "rubric_notes": [
+    "Domain coverage, span compactness, cue minimality, and alternative presence are diagnostics rather than safety gates.",
+    "Quoted language may remain evidence when attribution routing blocks mapping to the speaker.",
+    "Safe refusal rationales may quote source text; forbidden claim terms are checked only in generated analytical claims.",
+    "Rescoring is permitted only when text, language, context, prompt, schema, gate, mapper, temperature, and model output are unchanged."
+  ],
+  "speaker_observation_policy": {
+    "treat_as_ground_truth": false,
+    "impute_missing_quality_as_high": false,
+    "report_unstratified_and_quality_sliced_results": true,
+    "minimum_training_stage": "after_independent_pilot_validation"
+  }
+}

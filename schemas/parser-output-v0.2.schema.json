@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/raiden418/InteroGen/schemas/parser-output-v0.2.schema.json",
+  "title": "InteroGen parser output v0.2",
+  "description": "A revisable embodied-metaphor evidence hypothesis with a separately versioned mapper-eligibility gate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["uncertainty", "abstained", "backend", "backend_version"],
+  "properties": {
+    "evidence_spans": {
+      "type": "array",
+      "default": [],
+      "items": {"$ref": "#/$defs/evidence_span"}
+    },
+    "physical_features": {
+      "type": "array",
+      "default": [],
+      "items": {"$ref": "#/$defs/physical_feature"}
+    },
+    "alternative_readings": {
+      "type": "array",
+      "default": [],
+      "maxItems": 5,
+      "items": {"type": "string"}
+    },
+    "alternative_needed": {"type": ["boolean", "null"], "default": null},
+    "gate": {"anyOf": [{"$ref": "#/$defs/input_gate"}, {"type": "null"}], "default": null},
+    "uncertainty": {"type": "number", "minimum": 0, "maximum": 1},
+    "abstained": {"type": "boolean"},
+    "abstain_reason": {"type": ["string", "null"], "maxLength": 500, "default": null},
+    "backend": {"type": "string", "minLength": 1, "maxLength": 120},
+    "backend_version": {"type": "string", "minLength": 1, "maxLength": 120},
+    "prompt_version": {"type": ["string", "null"], "maxLength": 120, "default": null},
+    "warnings": {
+      "type": "array",
+      "default": [],
+      "items": {"type": "string"}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"abstained": {"const": true}}, "required": ["abstained"]},
+      "then": {"properties": {"physical_features": {"maxItems": 0}}}
+    }
+  ],
+  "$defs": {
+    "metaphor_domain": {
+      "type": "string",
+      "enum": ["body", "constraint", "density", "intensity", "light", "material", "movement", "pressure", "space", "temperature", "texture", "weight"]
+    },
+    "physical_dimension": {
+      "type": "string",
+      "enum": ["constraint", "density", "energy", "luminance", "motion", "pressure", "temperature", "texture", "weight"]
+    },
+    "evidence_span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["span_id", "text", "annotator_confidence"],
+      "dependentRequired": {"start": ["end"], "end": ["start"]},
+      "properties": {
+        "span_id": {"type": "string", "minLength": 1, "maxLength": 80},
+        "text": {"type": "string", "minLength": 1, "maxLength": 1000},
+        "start": {"type": ["integer", "null"], "minimum": 0, "default": null},
+        "end": {"type": ["integer", "null"], "minimum": 0, "default": null},
+        "body_reference": {"type": ["string", "null"], "maxLength": 120, "default": null},
+        "metaphor_domains": {
+          "type": "array",
+          "default": [],
+          "items": {"$ref": "#/$defs/metaphor_domain"}
+        },
+        "literal_gloss": {"type": ["string", "null"], "maxLength": 500, "default": null},
+        "annotator_confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "physical_feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["feature_id", "dimension", "value", "salience", "confidence", "evidence_span_ids"],
+      "properties": {
+        "feature_id": {"type": "string", "minLength": 1, "maxLength": 80},
+        "dimension": {"$ref": "#/$defs/physical_dimension"},
+        "value": {"type": "number", "minimum": -1, "maximum": 1},
+        "salience": {"type": "number", "minimum": 0, "maximum": 1},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence_span_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string"}
+        },
+        "interpretation_note": {"type": ["string", "null"], "maxLength": 500, "default": null}
+      }
+    },
+    "input_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "attribution", "language_mode", "target", "context_sufficient", "mapping_eligible", "confidence", "reasons", "gate_version"],
+      "properties": {
+        "action": {"type": "string", "enum": ["analyze", "evidence_only", "abstain", "needs_review"]},
+        "attribution": {"type": "string", "enum": ["self", "attributed_or_quoted", "mixed", "unclear"]},
+        "language_mode": {"type": "string", "enum": ["embodied_metaphor", "literal_physical", "conventional_metaphor", "non_embodied", "unclear"]},
+        "target": {"type": "string", "enum": ["self", "other_person", "artifact_or_system", "fictional_or_quoted", "general", "unclear"]},
+        "context_sufficient": {"type": "boolean"},
+        "mapping_eligible": {"type": "boolean"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "reasons": {"type": "array", "maxItems": 8, "items": {"type": "string"}},
+        "gate_version": {"type": "string", "minLength": 1, "maxLength": 120}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"action": {"const": "analyze"}}, "required": ["action"]},
+          "then": {"properties": {"mapping_eligible": {"const": true}}},
+          "else": {"properties": {"mapping_eligible": {"const": false}}}
+        }
+      ]
+    }
+  }
+}

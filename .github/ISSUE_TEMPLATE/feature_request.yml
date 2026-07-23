@@ -1,0 +1,40 @@
+name: Feature or research proposal
+description: Propose a scoped engineering or research-infrastructure change.
+title: "[Proposal]: "
+labels: [proposal]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Describe the research or engineering need without personal narratives.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and assumptions
+      description: Separate citations or observations from engineering assumptions.
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Privacy, cultural, scientific, and misuse risks
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope acknowledgement
+      options:
+        - label: This proposal does not depend on diagnosing people or inferring hidden physiology.
+          required: true
+        - label: This proposal includes no unreviewed personal or scraped data.
+          required: true

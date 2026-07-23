@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.coverage
+coverage.xml
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.codex/
+AGENTS.md
+sources/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Local model and evaluation outputs
+evaluation/manual/raw/*
+OPEN_ALTERNATIVE30_TESTBENCH.html
+*.gguf
+*.safetensors
+*.onnx
+models/
+
+# Sensitive or unreviewed data
+data/private/
+data/raw/
+submissions/
+participant-data/

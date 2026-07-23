@@ -1,0 +1,23 @@
+version: "0.1"
+status: engineering_seed
+minimum_confidence: 0.24
+pleasantness:
+  constraint: -0.55
+  density: -0.25
+  energy: 0.05
+  luminance: 0.2
+  motion: 0.1
+  pressure: -0.45
+  temperature: 0.2
+  texture: -0.1
+  weight: -0.5
+activation:
+  constraint: 0.25
+  density: 0.1
+  energy: 0.75
+  luminance: 0.1
+  motion: 0.65
+  pressure: 0.55
+  temperature: 0.2
+  texture: 0.05
+  weight: -0.2

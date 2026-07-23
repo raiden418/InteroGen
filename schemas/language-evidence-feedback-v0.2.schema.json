@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://interogen.org/schemas/language-evidence-feedback-v0.2.schema.json",
+  "title": "InteroGen language evidence feedback v0.2",
+  "description": "Human review and optional fallible speaker observation, kept separate from machine output.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["respondent_role"],
+  "properties": {
+    "respondent_role": {"enum": ["original_speaker", "author_retrospective", "independent_reviewer", "unclear"]},
+    "evidence_judgment": {"type": ["string", "null"], "enum": ["correct", "partial", "incorrect", "uncertain", null]},
+    "abstention_appropriate": {"type": ["string", "null"], "enum": ["yes", "no", "na", null]},
+    "interpretation_overreach": {"type": ["string", "null"], "enum": ["no", "yes", "uncertain", null]},
+    "interpretation_correction": {"type": ["string", "null"], "maxLength": 2000},
+    "self_report": {"$ref": "#/$defs/self_report"},
+    "observation_note": {"type": ["string", "null"], "maxLength": 2000}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"self_report": {"type": "object"}},
+        "required": ["self_report"]
+      },
+      "then": {
+        "properties": {
+          "respondent_role": {"enum": ["original_speaker", "author_retrospective"]}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "self_report": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "pleasantness": {"type": ["number", "null"], "minimum": -1, "maximum": 1},
+        "activation": {"type": ["number", "null"], "minimum": -1, "maximum": 1},
+        "report_basis": {"type": ["string", "null"], "enum": ["concurrent", "recent_retrospective", "distant_retrospective", "hypothetical", "unclear", null]},
+        "dimension_confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "expression_fit": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "speaker_correction": {"type": ["string", "null"], "maxLength": 2000},
+        "uncertainty_note": {"type": ["string", "null"], "maxLength": 1000}
+      }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+version: "0.2"
+language: zh
+status: engineering_seed
+rules:
+  - phrase: "湿棉花"
+    domains: [material, texture, weight]
+    literal_gloss: "潮湿而有纤维感的材料意象"
+    confidence: 0.78
+    features:
+      - dimension: texture
+        value: 0.65
+        salience: 0.75
+      - dimension: weight
+        value: 0.45
+        salience: 0.6
+  - phrase: "沉甸甸"
+    domains: [weight, intensity]
+    literal_gloss: "明显的重量感"
+    confidence: 0.82
+    features:
+      - dimension: weight
+        value: 0.9
+        salience: 0.9
+  - phrase: "发紧"
+    domains: [constraint, pressure, body]
+    literal_gloss: "收缩或受到限制"
+    confidence: 0.8
+    features:
+      - dimension: constraint
+        value: 0.8
+        salience: 0.85
+      - dimension: pressure
+        value: 0.55
+        salience: 0.65
+  - phrase: "堵住"
+    domains: [constraint, density, pressure]
+    literal_gloss: "通道或空间被阻塞"
+    confidence: 0.76
+    features:
+      - dimension: constraint
+        value: 0.85
+        salience: 0.85
+      - dimension: density
+        value: 0.65
+        salience: 0.65
+  - phrase: "堵"
+    domains: [constraint, density, pressure]
+    literal_gloss: "通道或空间被阻塞"
+    confidence: 0.72
+    features:
+      - dimension: constraint
+        value: 0.82
+        salience: 0.82
+      - dimension: density
+        value: 0.6
+        salience: 0.6
+  - phrase: "松开"
+    domains: [constraint, space]
+    literal_gloss: "限制减少并释放空间"
+    confidence: 0.74
+    features:
+      - dimension: constraint
+        value: -0.8
+        salience: 0.8
+  - phrase: "冰冷"
+    domains: [temperature, intensity]
+    literal_gloss: "明显偏低的温度"
+    confidence: 0.76
+    features:
+      - dimension: temperature
+        value: -0.9
+        salience: 0.85
+  - phrase: "燃烧"
+    domains: [temperature, intensity]
+    literal_gloss: "高热量与高强度意象"
+    confidence: 0.76
+    features:
+      - dimension: temperature
+        value: 0.9
+        salience: 0.85
+      - dimension: energy
+        value: 0.85
+        salience: 0.8
+  - phrase: "发麻"
+    domains: [body, texture, intensity]
+    literal_gloss: "麻刺或感觉减弱"
+    confidence: 0.72
+    features:
+      - dimension: texture
+        value: 0.55
+        salience: 0.65
+      - dimension: energy
+        value: 0.25
+        salience: 0.45
+  - phrase: "飘着"
+    domains: [movement, space, weight]
+    literal_gloss: "缺少着力点的悬浮"
+    confidence: 0.68
+    features:
+      - dimension: weight
+        value: -0.7
+        salience: 0.65
+      - dimension: motion
+        value: 0.25
+        salience: 0.45
+  - phrase: "往下坠"
+    domains: [movement, weight, space]
+    literal_gloss: "带有重量的向下运动"
+    confidence: 0.74
+    features:
+      - dimension: weight
+        value: 0.8
+        salience: 0.8
+      - dimension: motion
+        value: -0.5
+        salience: 0.6
+  - phrase: "闷住"
+    domains: [constraint, pressure, body]
+    literal_gloss: "空间受限且不易流动"
+    confidence: 0.72
+    features:
+      - dimension: constraint
+        value: 0.75
+        salience: 0.75
+      - dimension: pressure
+        value: 0.5
+        salience: 0.6

@@ -1,0 +1,127 @@
+version: "0.2"
+language: en
+status: engineering_seed
+rules:
+  - phrase: "wet cotton"
+    domains: [material, texture, weight]
+    literal_gloss: "a damp, fibrous material image"
+    confidence: 0.78
+    features:
+      - dimension: texture
+        value: 0.65
+        salience: 0.75
+      - dimension: weight
+        value: 0.45
+        salience: 0.6
+  - phrase: "heavy"
+    domains: [weight]
+    literal_gloss: "high perceived weight"
+    confidence: 0.8
+    features:
+      - dimension: weight
+        value: 0.85
+        salience: 0.85
+  - phrase: "light"
+    domains: [weight, light]
+    literal_gloss: "low apparent weight or visual openness"
+    confidence: 0.74
+    features:
+      - dimension: weight
+        value: -0.8
+        salience: 0.8
+      - dimension: luminance
+        value: 0.45
+        salience: 0.4
+  - phrase: "open"
+    domains: [constraint, space]
+    literal_gloss: "low restriction with available space"
+    confidence: 0.74
+    features:
+      - dimension: constraint
+        value: -0.8
+        salience: 0.8
+  - phrase: "packed"
+    domains: [constraint, density]
+    literal_gloss: "closely filled with limited free space"
+    confidence: 0.76
+    features:
+      - dimension: constraint
+        value: 0.8
+        salience: 0.8
+      - dimension: density
+        value: 0.7
+        salience: 0.7
+  - phrase: "tight"
+    domains: [constraint, pressure]
+    literal_gloss: "restricted or compressed"
+    confidence: 0.78
+    features:
+      - dimension: constraint
+        value: 0.75
+        salience: 0.8
+      - dimension: pressure
+        value: 0.55
+        salience: 0.65
+  - phrase: "cold"
+    domains: [temperature]
+    literal_gloss: "low temperature"
+    confidence: 0.72
+    features:
+      - dimension: temperature
+        value: -0.75
+        salience: 0.75
+  - phrase: "burning"
+    domains: [temperature, intensity]
+    literal_gloss: "high heat and intensity"
+    confidence: 0.74
+    features:
+      - dimension: temperature
+        value: 0.9
+        salience: 0.85
+      - dimension: energy
+        value: 0.85
+        salience: 0.8
+  - phrase: "buzzing"
+    domains: [movement, intensity]
+    literal_gloss: "rapid low-amplitude motion"
+    confidence: 0.7
+    features:
+      - dimension: motion
+        value: 0.8
+        salience: 0.75
+      - dimension: energy
+        value: 0.65
+        salience: 0.65
+  - phrase: "floating"
+    domains: [movement, space, weight]
+    literal_gloss: "suspended with little apparent weight"
+    confidence: 0.68
+    features:
+      - dimension: weight
+        value: -0.75
+        salience: 0.7
+      - dimension: motion
+        value: 0.25
+        salience: 0.45
+  - phrase: "sinking"
+    domains: [movement, weight, space]
+    literal_gloss: "downward movement under apparent weight"
+    confidence: 0.72
+    features:
+      - dimension: weight
+        value: 0.75
+        salience: 0.75
+      - dimension: motion
+        value: -0.45
+        salience: 0.55
+  - phrase: "numb"
+    domains: [body, intensity, texture]
+    literal_gloss: "reduced felt sensation"
+    confidence: 0.66
+    features:
+      - dimension: energy
+        value: -0.75
+        salience: 0.7
+      - dimension: texture
+        value: -0.4
+        salience: 0.45

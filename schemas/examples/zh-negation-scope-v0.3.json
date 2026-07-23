@@ -1,0 +1,51 @@
+{
+  "schema_version": "0.3",
+  "record_id": "zh-negation-scope-001",
+  "text": "胸口已经不堵了，现在是松开的。",
+  "language": "zh",
+  "language_variety": "zh-CN",
+  "source_type": "synthetic_example",
+  "consent_tier": "public_example",
+  "context": null,
+  "evidence_spans": [
+    {
+      "span_id": "span-001",
+      "text": "堵",
+      "start": 5,
+      "end": 6,
+      "body_reference": "胸口",
+      "metaphor_domains": ["constraint", "pressure"],
+      "literal_gloss": "通道或空间被阻塞",
+      "annotator_confidence": 0.9,
+      "assertion_status": "negated",
+      "scope_cues": [
+        {
+          "cue_id": "cue-001",
+          "cue_type": "negation",
+          "text": "不",
+          "start": 4,
+          "end": 5
+        }
+      ]
+    },
+    {
+      "span_id": "span-002",
+      "text": "松开",
+      "start": 11,
+      "end": 13,
+      "body_reference": "胸口",
+      "metaphor_domains": ["constraint", "space"],
+      "literal_gloss": "限制减少并释放空间",
+      "annotator_confidence": 0.86,
+      "assertion_status": "asserted",
+      "scope_cues": []
+    }
+  ],
+  "self_report": null,
+  "provenance": {
+    "collection_protocol": "synthetic scope example v0.3",
+    "license": "Apache-2.0",
+    "review_status": "reviewed",
+    "source_uri": null
+  }
+}

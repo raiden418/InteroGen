@@ -1,0 +1,36 @@
+name: Dataset correction or deletion
+description: Request review of a released record without reposting its content.
+title: "[Data correction]: "
+labels: [data-governance]
+body:
+  - type: markdown
+    attributes:
+      value: Provide only release and record identifiers. For sensitive or identifying material, stop and use private vulnerability reporting under SECURITY.md. If private reporting is unavailable, submit only the content-free Private reporting request form; do not disclose the material in a public issue.
+  - type: input
+    id: release
+    attributes:
+      label: Dataset release
+    validations:
+      required: true
+  - type: input
+    id: record
+    attributes:
+      label: Record ID
+    validations:
+      required: true
+  - type: dropdown
+    id: request
+    attributes:
+      label: Requested action
+      options:
+        - Correct metadata or annotation
+        - Correct provenance or license
+        - Remove from maintained releases
+        - Discuss privately
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Non-sensitive explanation
+      description: Do not paste the underlying narrative.

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://interogen.org/schemas/interogen-record-v0.2.schema.json",
+  "title": "InteroGen research record v0.2",
+  "description": "A provenance-first language-evidence record whose optional self-report is a fallible speaker observation, not ground truth.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "record_id", "text", "language", "source_type", "consent_tier", "evidence_spans", "provenance"],
+  "properties": {
+    "schema_version": {"const": "0.2"},
+    "record_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,79}$"},
+    "text": {"type": "string", "minLength": 1, "maxLength": 5000},
+    "language": {"type": "string", "pattern": "^[a-z]{2,3}$"},
+    "language_variety": {"type": ["string", "null"], "maxLength": 64},
+    "source_type": {"enum": ["synthetic_example", "public_domain", "consented_submission"]},
+    "consent_tier": {"enum": ["public_example", "research_only", "restricted", "withdrawn"]},
+    "context": {"$ref": "#/$defs/context"},
+    "evidence_spans": {"type": "array", "items": {"$ref": "#/$defs/evidence_span"}},
+    "self_report": {"$ref": "#/$defs/self_report"},
+    "provenance": {"$ref": "#/$defs/provenance"}
+  },
+  "$defs": {
+    "context": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["speaker_supplied"],
+      "properties": {
+        "speaker_supplied": {"type": "boolean"},
+        "language_variety": {"type": ["string", "null"], "maxLength": 64},
+        "coarse_time_of_day": {"type": ["string", "null"], "enum": ["morning", "afternoon", "evening", "night", null]},
+        "activity": {"type": ["string", "null"], "maxLength": 160},
+        "setting": {"type": ["string", "null"], "maxLength": 160},
+        "note": {"type": ["string", "null"], "maxLength": 1000}
+      }
+    },
+    "evidence_span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["span_id", "text", "annotator_confidence"],
+      "properties": {
+        "span_id": {"type": "string", "minLength": 1, "maxLength": 80},
+        "text": {"type": "string", "minLength": 1, "maxLength": 1000},
+        "start": {"type": ["integer", "null"], "minimum": 0},
+        "end": {"type": ["integer", "null"], "minimum": 0},
+        "body_reference": {"type": ["string", "null"], "maxLength": 120},
+        "metaphor_domains": {
+          "type": "array",
+          "items": {"enum": ["body", "constraint", "density", "intensity", "light", "material", "movement", "pressure", "space", "temperature", "texture", "weight"]},
+          "uniqueItems": true
+        },
+        "literal_gloss": {"type": ["string", "null"], "maxLength": 500},
+        "annotator_confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "self_report": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "pleasantness": {"type": ["number", "null"], "minimum": -1, "maximum": 1},
+        "activation": {"type": ["number", "null"], "minimum": -1, "maximum": 1},
+        "report_basis": {"type": ["string", "null"], "enum": ["concurrent", "recent_retrospective", "distant_retrospective", "hypothetical", "unclear", null]},
+        "dimension_confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "expression_fit": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "speaker_correction": {"type": ["string", "null"], "maxLength": 2000},
+        "uncertainty_note": {"type": ["string", "null"], "maxLength": 1000}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["collection_protocol", "license", "review_status"],
+      "properties": {
+        "collection_protocol": {"type": "string", "minLength": 1, "maxLength": 120},
+        "license": {"type": "string", "minLength": 1, "maxLength": 120},
+        "review_status": {"enum": ["draft", "reviewed", "approved", "withdrawn"]},
+        "source_uri": {"type": ["string", "null"], "maxLength": 1000}
+      }
+    }
+  }
+}

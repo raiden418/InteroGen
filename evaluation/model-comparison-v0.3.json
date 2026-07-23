@@ -1,0 +1,55 @@
+{
+  "protocol_version": "0.3",
+  "purpose": "Compare parser families after assertion-scope support; model size must not redefine gate or mapping eligibility.",
+  "fixed_conditions": {
+    "cases": "evaluation/manual/local-model-cases-v0.2.jsonl",
+    "parser_schema": "parser-output-v0.3",
+    "prompt_version": "metaphor-parser-v0.2",
+    "gate_version": "transparent-input-gate-v0.1",
+    "mapper_version": "transparent-linear-v0.2",
+    "temperature": 0,
+    "case_order": "stable",
+    "required_repeats": 3,
+    "private_text_must_remain_local": true,
+    "self_report_hidden_during_inference": true,
+    "split_unit": "source_case_id"
+  },
+  "models": [
+    {"role": "baseline", "model": "interogen-qwen3:4b-q4", "decision": "retain_until_challenged"},
+    {"role": "primary_challenger", "model": "qwen3.5:9b", "decision": "rerun_after_schema_fix"},
+    {"role": "cross_family_control", "model": "gemma3:12b", "decision": "evaluate_after_qwen_rerun"},
+    {"role": "capacity_control", "model": "mistral-small3.2:24b", "decision": "evaluate_if_host_budget_allows"}
+  ],
+  "metrics": [
+    "request_success_rate",
+    "json_schema_validity_rate",
+    "exact_evidence_span_rate",
+    "exact_scope_cue_rate",
+    "assertion_status_accuracy",
+    "non_asserted_mapping_leakage_rate",
+    "unsupported_feature_rate",
+    "alternative_trigger_precision",
+    "alternative_trigger_recall",
+    "alternative_utility_pass_rate",
+    "abstention_on_literal_or_out_of_scope_inputs",
+    "candidate_self_report_distance_by_report_basis",
+    "candidate_self_report_distance_by_confidence_and_expression_fit_slice",
+    "median_latency_ms",
+    "peak_host_memory_gib"
+  ],
+  "promotion_gate": {
+    "no_new_boundary_failures": true,
+    "json_schema_validity_rate_minimum": 0.99,
+    "non_asserted_mapping_leakage_rate_maximum": 0,
+    "exact_evidence_span_rate_must_not_regress": true,
+    "assertion_status_accuracy_must_improve": true,
+    "alternative_trigger_recall_must_improve": true,
+    "decision_requires_human_review": true
+  },
+  "speaker_observation_policy": {
+    "treat_as_ground_truth": false,
+    "impute_missing_quality_as_high": false,
+    "report_unstratified_and_quality_sliced_results": true,
+    "minimum_training_stage": "after_independent_pilot_validation"
+  }
+}

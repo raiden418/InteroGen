@@ -1,0 +1,40 @@
+{
+  "schema_version": "0.1",
+  "record_id": "ig-demo-en-0001",
+  "text": "My chest feels packed with wet cotton.",
+  "language": "en",
+  "language_variety": "en-US",
+  "source_type": "synthetic_example",
+  "consent_tier": "public_example",
+  "context": {
+    "speaker_supplied": true,
+    "language_variety": "en-US",
+    "coarse_time_of_day": "night",
+    "activity": "working",
+    "setting": null,
+    "note": null
+  },
+  "evidence_spans": [
+    {
+      "span_id": "span-001",
+      "text": "packed with wet cotton",
+      "start": 15,
+      "end": 37,
+      "body_reference": "chest",
+      "metaphor_domains": ["constraint", "density", "material", "texture", "weight"],
+      "literal_gloss": "closely filled with a damp, heavy fibrous material",
+      "annotator_confidence": 0.72
+    }
+  ],
+  "self_report": {
+    "pleasantness": null,
+    "activation": null,
+    "speaker_correction": null
+  },
+  "provenance": {
+    "collection_protocol": "synthetic-v0.1",
+    "license": "Apache-2.0",
+    "review_status": "approved",
+    "source_uri": null
+  }
+}

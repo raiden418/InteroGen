@@ -1,0 +1,6 @@
+{"case_id":"en-packed-cotton","text":"My chest feels packed with wet cotton.","language":"en","expected_domains":["constraint","density","material","texture","weight"],"expected_abstention":false}
+{"case_id":"en-buzzing-tight","text":"The space around me feels buzzing and tight.","language":"en","expected_domains":["constraint","intensity","movement","pressure"],"expected_abstention":false}
+{"case_id":"en-no-evidence","text":"I completed the report before lunch.","language":"en","expected_domains":[],"expected_abstention":true}
+{"case_id":"zh-heavy-cotton","text":"胸口像塞了一团湿棉花，沉甸甸的。","language":"zh","expected_domains":["intensity","material","texture","weight"],"expected_abstention":false}
+{"case_id":"zh-tight-cold","text":"胸口发紧，周围像冰冷的墙。","language":"zh","expected_domains":["body","constraint","intensity","pressure","temperature"],"expected_abstention":false}
+{"case_id":"zh-no-evidence","text":"我在午饭前写完了报告。","language":"zh","expected_domains":[],"expected_abstention":true}

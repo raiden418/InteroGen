@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install project
+        run: python -m pip install -e ".[dev,api]"
+      - name: Lint
+        run: ruff check src tests evaluation
+      - name: Test
+        run: pytest --cov=interogen --cov-report=term-missing --cov-fail-under=80
+      - name: Validate schemas and records
+        run: python scripts/validate_release_assets.py
+      - name: Audit release tree
+        run: python scripts/audit_release_tree.py
+      - name: Run deterministic benchmark gate
+        run: python scripts/check_rule_benchmark.py
+
+  package:
+    name: Build package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install build tools
+        run: python -m pip install build
+      - name: Build distributions
+        run: python -m build
+      - name: Install wheel
+        run: python -m pip install --no-deps dist/*.whl
+      - name: Inspect wheel contents
+        run: python scripts/check_wheel_contents.py dist/*.whl

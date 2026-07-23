@@ -1,0 +1,108 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "interogen"
+version = "0.1.0a0"
+description = "Research engine for evidence-grounded, revisable emotion hypotheses and speaker-guided calibration"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "raiden418" }]
+keywords = ["computational-linguistics", "metaphor", "affective-science", "nlp", "research-tools"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "httpx>=0.27,<1",
+  "jsonschema>=4.23,<5",
+  "pydantic>=2.10,<3",
+  "PyYAML>=6,<7",
+  "typer>=0.15,<1",
+]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1"]
+dev = [
+  "build>=1.2,<2",
+  "fastapi>=0.115,<1",
+  "pytest>=9.0.3,<10",
+  "pytest-cov>=6,<8",
+  "ruff>=0.11,<1",
+]
+
+[project.scripts]
+interogen = "interogen.cli:app"
+
+[project.urls]
+Documentation = "https://github.com/raiden418/InteroGen#readme"
+Issues = "https://github.com/raiden418/InteroGen/issues"
+Source = "https://github.com/raiden418/InteroGen"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/interogen"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"schemas" = "interogen/schemas"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  ".github",
+  ".gitattributes",
+  ".gitignore",
+  "CHANGELOG.md",
+  "CODE_OF_CONDUCT.md",
+  "CONTRIBUTING.md",
+  "DATA_GOVERNANCE.md",
+  "GOVERNANCE.md",
+  "src/interogen",
+  "schemas",
+  "datasets/pilot-v0.1",
+  "docs",
+  "evaluation",
+  "ops",
+  "scripts",
+  "tests",
+  "LICENSE",
+  "PROHIBITED_USE.md",
+  "README.md",
+  "ROADMAP.md",
+  "SECURITY.md",
+  "pyproject.toml",
+]
+exclude = [
+  "evaluation/manual/raw/**",
+  "OPEN_ALTERNATIVE30_TESTBENCH.html",
+]
+
+[tool.hatch.build]
+include = [
+  "src/interogen/**/*.py",
+  "src/interogen/resources/**/*.yaml",
+  "src/interogen/resources/**/*.md",
+  "src/interogen/resources/**/*.json",
+  "src/interogen/resources/**/*.html",
+]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+allowed-confusables = ["，", "。"]
+
+[tool.ruff.format]
+quote-style = "double"

@@ -1,0 +1,46 @@
+{
+  "schema_version": "0.1",
+  "record_id": "ig-demo-zh-0001",
+  "text": "胸口像塞了一团湿棉花，沉甸甸的。",
+  "language": "zh",
+  "language_variety": "zh-CN",
+  "source_type": "synthetic_example",
+  "consent_tier": "public_example",
+  "context": {
+    "speaker_supplied": true,
+    "language_variety": "zh-CN",
+    "coarse_time_of_day": null,
+    "activity": null,
+    "setting": null,
+    "note": null
+  },
+  "evidence_spans": [
+    {
+      "span_id": "span-001",
+      "text": "湿棉花",
+      "start": 7,
+      "end": 10,
+      "body_reference": "胸口",
+      "metaphor_domains": ["material", "texture", "weight"],
+      "literal_gloss": "潮湿而有纤维感的材料意象",
+      "annotator_confidence": 0.78
+    },
+    {
+      "span_id": "span-002",
+      "text": "沉甸甸",
+      "start": 11,
+      "end": 14,
+      "body_reference": "胸口",
+      "metaphor_domains": ["weight", "intensity"],
+      "literal_gloss": "明显的重量感",
+      "annotator_confidence": 0.82
+    }
+  ],
+  "self_report": null,
+  "provenance": {
+    "collection_protocol": "synthetic-v0.1",
+    "license": "Apache-2.0",
+    "review_status": "approved",
+    "source_uri": null
+  }
+}
