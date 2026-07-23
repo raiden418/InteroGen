@@ -1,3 +1,5 @@
+![Uploading 微信图片_20260722144429_2038_40.png…]()
+
 # InteroGen
 
 > A model-agnostic research engine for evidence-grounded, revisable emotion hypotheses and
