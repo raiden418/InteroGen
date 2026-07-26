@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/interogen-logo.png" alt="InteroGen Engine logo" width="420">
+</p>
+
 # InteroGen
 
 > A model-agnostic research engine for evidence-grounded, revisable emotion hypotheses and
